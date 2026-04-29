@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder Survival Kit — on Tourism Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #cd6184;
+  --sage: #97a273;
+  --gold: #ffbd59;
+  --blush: #ffecf2;
+  --deep: #254117;
+  --cream: #fdf8f0;
+  --white: #ffffff;
+  --text: #3a2a2a;
+  --text-light: #7a6a6a;
+  --sidebar-w: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─────────────────────────────────────── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--blush) 0%, #fff5f8 40%, #f0f5e8 100%);
+  overflow: hidden;
+}
+
+/* Subtle pattern */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(205,97,132,.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── ZOOM WRAPPER ─── */
+.hero-zoom-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Start zoomed in so the folder appears huge and we see only inside */
+  transform: scale(1.6);
+  transition: transform 0.8s cubic-bezier(0.34, 1.1, 0.64, 1);
+  transform-origin: center center;
+}
+
+.hero-zoom-wrapper.scattered {
+  transform: scale(1);
+}
+
+.hero-center {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+
+/* Floating file/book shape */
+.file-wrapper {
+  position: relative;
+  width: 320px;
+  height: 400px;
+  margin: 0 auto 2rem;
+  cursor: default;
+}
+
+.file-cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #fff 0%, var(--blush) 100%);
+  border-radius: 4px 20px 20px 4px;
+  box-shadow: 0 30px 80px rgba(205,97,132,.25), 0 4px 20px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 10;
+  transition: transform .4s ease;
+}
+
+.file-cover:hover { transform: scale(1.02); }
+
+.file-tab {
+  position: absolute;
+  top: -12px; left: 20px;
+  width: 70px; height: 24px;
+  background: var(--rose);
+  border-radius: 6px 6px 0 0;
+}
+
+.file-title-big {
+  font-family: 'Georgia', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: .5rem;
+  letter-spacing: -.5px;
+}
+
+.hero-title-wrapper {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title-main {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: var(--deep);
+}
+
+.hero-title-main .text-rose {
+  color: var(--rose);
+}
+
+.file-sub {
+  font-size: .7rem;
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.file-author {
+  font-size: .65rem;
+  color: var(--text-light);
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+/* ─── OBJECTS: default = hidden behind folder center ─── */
+.obj {
+  position: absolute;
+  /* anchor at center of hero */
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(3px 8px 16px rgba(0,0,0,.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Default state: clustered near center, tiny, hidden */
+  transform: translate(-50%, -50%) translate(var(--cx,0px), var(--cy,0px)) scale(var(--cs,0.25)) rotate(var(--rot,0deg));
+  transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.4s ease;
+  width: var(--ow, 80px);
+  height: var(--oh, 80px);
+}
+
+.obj img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.obj.emoji-obj {
+  font-size: 3.5rem;
+  line-height: 1;
+  filter: drop-shadow(2px 6px 10px rgba(0,0,0,0.12));
+}
+
+/* Scattered = snapped to final position */
+.obj.scattered {
+  transform: translate(-50%, -50%) translate(var(--ex,0px), var(--ey,0px)) scale(var(--es,1)) rotate(var(--rot,0deg));
+}
+
+.obj-bg {
+  z-index: -1 !important;
+  opacity: 0.25 !important;
+  filter: blur(15px) !important; /* adjust if necessary */
+}
+
+/* Stagger delays */
+.obj:nth-child(1) { transition-delay: 0s; }
+.obj:nth-child(2) { transition-delay: 0.05s; }
+.obj:nth-child(3) { transition-delay: 0.08s; }
+.obj:nth-child(4) { transition-delay: 0.12s; }
+.obj:nth-child(5) { transition-delay: 0.16s; }
+.obj:nth-child(6) { transition-delay: 0.04s; }
+.obj:nth-child(7) { transition-delay: 0.1s; }
+.obj:nth-child(8) { transition-delay: 0.14s; }
+.obj:nth-child(9) { transition-delay: 0.02s; }
+.obj:nth-child(10) { transition-delay: 0.06s; }
+.obj:nth-child(11) { transition-delay: 0.11s; }
+.obj:nth-child(12) { transition-delay: 0.18s; }
+.obj:nth-child(13) { transition-delay: 0.09s; }
+.obj:nth-child(14) { transition-delay: 0.15s; }
+
+/* ─── DECO LINES ─── */
+.deco-line {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0) rotate(-10deg);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.deco-line img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.deco-line.pop-up {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.deco-line.line-8  { transition-delay: 0.2s; }
+.deco-line.line-11 { transition-delay: 0.3s; }
+.deco-line.line-12 { transition-delay: 0.4s; }
+.deco-line.line-13 { transition-delay: 0.25s; }
+
+/* Hero text below file */
+.hero-text-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: grid-template-rows 0.8s cubic-bezier(0.34, 1.1, 0.64, 1), opacity 0.8s ease;
+}
+
+.hero-zoom-wrapper.scattered .hero-text-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-text-inner {
+  overflow: hidden;
+  padding-top: 1rem; /* spacing between folder and text */
+}
+
+.hero-headline {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 900;
+  color: var(--deep);
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: .4rem;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-headline span { color: var(--rose); }
+
+.hero-byline {
+  font-size: .9rem;
+  color: var(--text-light);
+  margin-bottom: .3rem;
+}
+
+.hero-author {
+  font-size: .8rem;
+  color: var(--sage);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.scroll-hint-wrapper {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  font-size: .7rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-hint .arrow { font-size: 1.2rem; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .3;
+  pointer-events: none;
+}
+.blob-1 { width: 400px; height: 400px; background: var(--rose); top: -100px; left: -100px; }
+.blob-2 { width: 300px; height: 300px; background: var(--gold); bottom: -50px; right: -50px; }
+.blob-3 { width: 250px; height: 250px; background: var(--sage); top: 40%; left: 70%; }
+
+/* ─── APP SHELL ─────────────────────────────────── */
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--white);
+  border-right: 1px solid rgba(205,97,132,.15);
+  padding: 2rem 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 2px; }
+
+.sidebar-brand {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--blush);
+  margin-bottom: 1rem;
+}
+
+.sidebar-brand-title {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-brand-sub {
+  font-size: .65rem;
+  color: var(--text-light);
+  margin-top: .2rem;
+}
+
+.nav-section { margin-bottom: .5rem; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem 1.5rem;
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: all .2s;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: var(--rose);
+  background: var(--blush);
+  border-left-color: var(--rose);
+}
+
+.nav-item.active {
+  color: var(--rose);
+  background: linear-gradient(90deg, var(--blush), transparent);
+  border-left-color: var(--rose);
+  font-weight: 600;
+}
+
+.nav-icon { font-size: 1rem; flex-shrink: 0; }
+
+.nav-sub { padding-left: 3.5rem; font-size: .72rem; font-weight: 400; }
+.nav-sub.active { border-left-color: var(--sage); color: var(--sage); }
+.nav-sub:hover { border-left-color: var(--sage); color: var(--sage); }
+
+.nav-toggle {
+  margin-left: auto;
+  font-size: .6rem;
+  color: var(--text-light);
+  transition: transform .3s;
+}
+
+.nav-children {
+  display: none;
+  background: rgba(255,236,242,.3);
+}
+.nav-children.open { display: block; }
+
+/* ─── MAIN CONTENT ──────────────────────────────── */
+#main {
+  flex: 1;
+  min-width: 0;
+  padding: 3rem 2.5rem;
+  max-width: 900px;
+}
+
+.section-page { display: none; }
+.section-page.active { display: block; animation: fadein .4s ease; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────── */
+.page-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--blush);
+}
+
+.page-eyebrow {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+
+.page-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: var(--deep);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.page-title span { color: var(--rose); }
+
+.page-desc {
+  font-size: .9rem;
+  color: var(--text-light);
+  margin-top: .7rem;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* Prose */
+.prose { font-size: .875rem; line-height: 1.8; color: var(--text); }
+.prose p { margin-bottom: 1rem; }
+.prose h3 { font-size: 1rem; font-weight: 700; color: var(--deep); margin: 1.5rem 0 .5rem; }
+
+/* ─── CARDS ─────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 20px rgba(205,97,132,.08);
+  border: 1px solid rgba(205,97,132,.1);
+  margin-bottom: 1.2rem;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover { box-shadow: 0 8px 32px rgba(205,97,132,.15); transform: translateY(-2px); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1rem;
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.card-icon.rose { background: rgba(205,97,132,.12); }
+.card-icon.sage { background: rgba(151,162,115,.12); }
+.card-icon.gold { background: rgba(255,189,89,.15); }
+.card-icon.deep { background: rgba(37,65,23,.1); }
+
+.card-title { font-weight: 700; font-size: .95rem; color: var(--deep); }
+.card-sub { font-size: .72rem; color: var(--text-light); }
+
+.tag {
+  display: inline-block;
+  padding: .2rem .7rem;
+  border-radius: 20px;
+  font-size: .65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.tag-rose { background: rgba(205,97,132,.12); color: var(--rose); }
+.tag-sage { background: rgba(151,162,115,.15); color: var(--deep); }
+.tag-gold { background: rgba(255,189,89,.2); color: #8a5e00; }
+
+/* ─── REGULATION CARDS ──────────────────────────── */
+.reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.reg-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.2rem;
+  border: 1px solid rgba(205,97,132,.1);
+  cursor: pointer;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.reg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--c, var(--rose));
+  transform: scaleX(0);
+  transition: transform .3s;
+  transform-origin: left;
+}
+
+.reg-card:hover::before { transform: scaleX(1); }
+.reg-card:hover { box-shadow: 0 8px 30px rgba(205,97,132,.15); transform: translateY(-3px); }
+
+.reg-card-icon { font-size: 2rem; margin-bottom: .6rem; }
+.reg-card-title { font-size: .85rem; font-weight: 700; color: var(--deep); margin-bottom: .3rem; }
+.reg-card-desc { font-size: .72rem; color: var(--text-light); line-height: 1.5; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(37,65,23,.35);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 560px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalin .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes modalin {
+  from { opacity: 0; transform: scale(.85) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--blush);
+  border: none; border-radius: 50%;
+  width: 32px; height: 32px;
+  cursor: pointer; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--rose);
+  transition: background .2s;
+}
+.modal-close:hover { background: rgba(205,97,132,.2); }
+
+.modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--blush);
+  padding: .3rem .8rem;
+  border-radius: 20px;
+  font-size: .7rem;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.modal-title { font-size: 1.3rem; font-weight: 800; color: var(--deep); margin-bottom: 1rem; }
+
+.modal-section { margin-bottom: 1rem; }
+.modal-section-title { font-size: .7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--sage); font-weight: 700; margin-bottom: .4rem; }
+.modal-section-body { font-size: .82rem; color: var(--text); line-height: 1.7; }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.pill { padding: .25rem .7rem; border-radius: 12px; font-size: .68rem; font-weight: 500; }
+.pill-danger { background: rgba(205,97,132,.12); color: #c0184a; }
+.pill-info { background: rgba(151,162,115,.15); color: var(--deep); }
+
+/* ─── CALENDAR ──────────────────────────────────── */
+.calendar-tabs {
+  display: flex;
+  gap: .8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.week-tab {
+  padding: .6rem 1.4rem;
+  border-radius: 30px;
+  border: 2px solid var(--blush);
+  background: var(--white);
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  transition: all .25s;
+}
+
+.week-tab:hover { border-color: var(--rose); color: var(--rose); }
+.week-tab.active { background: var(--rose); border-color: var(--rose); color: var(--white); }
+
+.week-panel { display: none; }
+.week-panel.active { display: block; animation: fadein .3s ease; }
+
+.week-label {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--rose);
+  margin-bottom: 1rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: .75rem 1rem;
+  background: var(--white);
+  border-radius: 10px;
+  margin-bottom: .5rem;
+  border: 1px solid var(--blush);
+  transition: all .2s;
+  cursor: pointer;
+}
+
+.task-item:hover { border-color: var(--rose); background: rgba(255,236,242,.4); }
+
+.task-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--rose);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+  cursor: pointer;
+}
+
+.task-item.done .task-check {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+.task-item.done .task-check::after { content: '✓'; color: white; font-size: .7rem; font-weight: 700; }
+.task-item.done .task-text { text-decoration: line-through; color: var(--text-light); }
+
+.task-text { font-size: .82rem; line-height: 1.5; }
+
+/* ─── RED FLAGS ─────────────────────────────────── */
+.flag-card {
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(205,97,132,.1);
+}
+
+.flag-header {
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.flag-header:hover { background: rgba(255,236,242,.5); }
+
+.flag-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.flag-title { font-weight: 700; font-size: .88rem; color: var(--deep); }
+.flag-sub { font-size: .72rem; color: var(--rose); font-style: italic; }
+.flag-chevron { margin-left: auto; color: var(--rose); transition: transform .3s; }
+.flag-header.open .flag-chevron { transform: rotate(180deg); }
+
+.flag-body {
+  display: none;
+  padding: 1.2rem;
+  border-top: 1px solid var(--blush);
+  animation: fadein .3s ease;
+}
+.flag-body.open { display: block; }
+
+.risk-box {
+  background: rgba(205,97,132,.05);
+  border-left: 4px solid var(--rose);
+  border-radius: 0 8px 8px 0;
+  padding: .8rem 1rem;
+  margin-bottom: .8rem;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.case-box {
+  background: rgba(255,189,89,.08);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: .8rem 1rem;
+  margin-bottom: .8rem;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.tip-box {
+  background: rgba(151,162,115,.1);
+  border-left: 4px solid var(--sage);
+  border-radius: 0 8px 8px 0;
+  padding: .8rem 1rem;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+/* ─── CRISIS STEPS ──────────────────────────────── */
+.crisis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #f8f2ee 0%, var(--blush) 100%);
+  border-radius: 16px;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(205,97,132,.15);
+}
+
+.crisis-tab {
+  padding: .5rem 1rem;
+  border-radius: 20px;
+  background: white;
+  border: 1.5px solid rgba(205,97,132,.2);
+  font-size: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--text-light);
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.crisis-tab:hover { border-color: var(--rose); color: var(--rose); box-shadow: 0 2px 8px rgba(205,97,132,.15); }
+.crisis-tab.active { background: var(--deep); border-color: var(--deep); color: white; box-shadow: 0 3px 10px rgba(37,65,23,.25); }
+
+#crisis-tabs-wrapper {
+  margin-bottom: 1.5rem;
+}
+#crisis-tabs-wrapper::before {
+  content: '🆘 Pilih Skenario Krisis';
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--rose);
+  margin-bottom: .5rem;
+}
+#crisis-tabs-wrapper .crisis-tabs {
+  margin-bottom: 0;
+}
+
+.crisis-panel { display: none; }
+.crisis-panel.active { display: block; animation: fadein .3s ease; }
+
+.step-list { display: flex; flex-direction: column; gap: .8rem; }
+
+.step-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), #e8849f);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(205,97,132,.3);
+}
+
+.step-content { flex: 1; }
+.step-title { font-weight: 700; font-size: .85rem; color: var(--deep); margin-bottom: .2rem; }
+.step-body { font-size: .78rem; color: var(--text); line-height: 1.6; }
+
+.dos-donts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.dos, .donts {
+  border-radius: 10px;
+  padding: 1rem;
+}
+.dos { background: rgba(151,162,115,.1); }
+.donts { background: rgba(205,97,132,.06); }
+
+.dos-title { font-weight: 700; font-size: .75rem; color: var(--sage); margin-bottom: .5rem; display: flex; gap: .4rem; align-items: center; }
+.donts-title { font-weight: 700; font-size: .75rem; color: var(--rose); margin-bottom: .5rem; display: flex; gap: .4rem; align-items: center; }
+
+.dos li, .donts li {
+  font-size: .72rem;
+  color: var(--text);
+  line-height: 1.6;
+  margin-left: 1rem;
+}
+
+/* ─── MINDMAP ───────────────────────────────────── */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .8rem;
+}
+
+.mm-category {
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(205,97,132,.1);
+}
+
+.mm-cat-header {
+  padding: .8rem 1rem;
+  font-size: .78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.mm-cat-items { padding: 0 .8rem .8rem; }
+
+.mm-node {
+  padding: .5rem .8rem;
+  background: var(--blush);
+  border-radius: 8px;
+  margin-bottom: .4rem;
+  cursor: pointer;
+  transition: all .2s;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.mm-node:hover { background: rgba(205,97,132,.2); transform: translateX(4px); }
+
+/* ─── CONTRACTS ─────────────────────────────────── */
+.contract-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.contract-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid rgba(205,97,132,.12);
+  overflow: hidden;
+}
+
+.contract-header {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.contract-header:hover { background: var(--blush); }
+
+.contract-icon-wrap {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--rose), #e8849f);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.contract-title { font-weight: 700; font-size: .95rem; color: var(--deep); }
+.contract-sub { font-size: .72rem; color: var(--text-light); }
+
+.contract-body {
+  display: none;
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid var(--blush);
+  font-size: .82rem;
+  line-height: 1.7;
+  animation: fadein .3s ease;
+}
+.contract-body.open { display: block; }
+
+/* ─── PROFILE SECTION ───────────────────────────── */
+.profile-hero {
+  background: linear-gradient(135deg, var(--deep) 0%, #3a5a28 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-hero::before {
+  content: '🌿';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  font-size: 8rem;
+  opacity: .15;
+}
+
+.profile-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  border-radius: 20px;
+  padding: .3rem .9rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: .8rem;
+}
+
+.profile-name { font-size: 2rem; font-weight: 800; margin-bottom: .3rem; }
+.profile-desc { font-size: .85rem; opacity: .8; line-height: 1.7; }
+
+.stat-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 100px;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid rgba(205,97,132,.1);
+}
+
+.stat-val { font-size: 1.5rem; font-weight: 800; color: var(--rose); }
+.stat-lbl { font-size: .68rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ─── REFLECTION ────────────────────────────────── */
+.reflect-card {
+  background: linear-gradient(135deg, var(--blush), #fff);
+  border-radius: 16px;
+  padding: 1.8rem;
+  border: 1px solid rgba(205,97,132,.15);
+  margin-bottom: 1.2rem;
+}
+.reflect-icon { font-size: 2rem; margin-bottom: .8rem; }
+.reflect-title { font-weight: 800; font-size: 1rem; color: var(--rose); margin-bottom: .6rem; }
+.reflect-body { font-size: .82rem; color: var(--text); line-height: 1.8; }
+
+/* ─── CHECKLIST SECTIONS ────────────────────────── */
+.checklist-section { margin-bottom: 2rem; }
+.checklist-section-title {
+  font-size: .8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--rose); margin-bottom: .8rem;
+  padding: .5rem 0;
+  border-bottom: 1px dashed rgba(205,97,132,.3);
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────── */
+#main::-webkit-scrollbar { width: 6px; }
+#main::-webkit-scrollbar-thumb { background: rgba(205,97,132,.2); border-radius: 3px; }
+
+/* ─── RESPONSIVE ────────────────────────────────── */
+@media(max-width: 768px) {
+  :root { --sidebar-w: 200px; }
+  #main { padding: 2rem 1.2rem; }
+  .dos-donts { grid-template-columns: 1fr; }
+}
+
+@media(min-width: 1200px) {
+  #obj-bg-1 { --ex: -500px !important; --ow: 1200px !important; --oh: 1200px !important; }
+  #obj-bg-2 { --ex: 500px !important; --ow: 1200px !important; --oh: 1200px !important; }
+
+  #obj-palu {
+    --ex: -300px !important;
+    --ey: -180px !important;
+    --ow: 150px !important;
+    --oh: 150px !important;
+  }
+  #obj-green {
+    --ex: -380px !important;
+    --ey: -70px !important;
+    --ow: 180px !important;
+    --oh: 180px !important;
+  }
+  #obj-tiket {
+    --ex: -260px !important;
+    --ey: 150px !important;
+    --ow: 140px !important;
+    --oh: 140px !important;
+  }
+  #obj-koper {
+    --ex: 220px !important;
+    --ey: -160px !important;
+    --ow: 150px !important;
+    --oh: 150px !important;
+  }
+  #obj-pink {
+    --ex: 360px !important;
+    --ey: -40px !important;
+    --ow: 190px !important;
+    --oh: 190px !important;
+  }
+  #obj-buku {
+    --ex: 240px !important;
+    --ey: 130px !important;
+    --ow: 150px !important;
+    --oh: 150px !important;
+  }
+
+  /* Emoji HQ adjustments */
+  #obj-emoji-1 { --ex: -420px !important; --ey: 180px !important; }
+  #obj-emoji-2 { --ex: -140px !important; --ey: -320px !important; }
+  #obj-emoji-3 { --ex: 130px !important; --ey: -340px !important; }
+  #obj-emoji-4 { --ex: 420px !important; --ey: 220px !important; }
+  #obj-emoji-5 { --ex: -80px !important; --ey: 300px !important; }
+
+  .line-8 {
+    left: 12% !important;
+    top: 11% !important;
+    width: 230px !important;
+    height: 100px !important;
+  }
+
+  .line-13 {
+    left: 15% !important;
+    bottom: 16% !important;
+    width: 230px !important;
+    height: 90px !important;
+  }
+}
+
+/* ─── PILL BADGE ─────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .8rem;
+  border-radius: 20px;
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.badge-danger { background: rgba(205,97,132,.12); color: #c0184a; }
+.badge-info { background: rgba(37,65,23,.1); color: var(--deep); }
+.badge-warn { background: rgba(255,189,89,.2); color: #8a5e00; }
+
+.reflect-body p { margin-bottom: .6rem; line-height: 1.8; }
+
+/* ─── DIVIDER ────────────────────────────────────── */
+.divider { height: 1px; background: var(--blush); margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-zoom-wrapper" id="hero-zoom-wrapper">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+  <!--
+    Objects:
+    --cx/--cy = cluster offset (start, hidden near center of folder)
+    --ex/--ey = explode offset (final scattered position)
+    --es = final scale
+    --rot = final rotation
+    --ow/--oh = element size
+
+    Reference image positions (center of hero ~50%,~45vh):
+    - Palu (gavel): kiri atas ~left:30%, top:14%  → offset from center ≈ -310px, -175px
+    - Bintang Hijau: kiri atas ~left:22%, top:20% → offset ≈ -370px, -120px
+    - Tiket Bali: kiri bawah ~left:28%, top:52%   → offset ≈ -310px, +75px
+    - Bintang Emas kecil (3.png tilt): kiri ~left:31%, top:37% → ≈ -280px, -45px
+    - Koper: kanan atas ~left:61%, top:18%         → offset ≈ +170px, -155px
+    - Bintang Emas besar (14.png): kanan atas ~left:68%, top:13% → ≈ +240px, -195px
+    - Kristal Pink: kanan ~left:73%, top:28%       → ≈ +315px, -65px
+    - Buku Merah: kanan bawah ~left:62%, top:48%   → ≈ +190px, +55px
+  -->
+
+  <!-- LAYER BAWAH (9.png dan 10.png) -->
+  <div class="obj obj-bg" id="obj-bg-1" style="--cx:0px;--cy:0px;--cs:0;--ex:-400px;--ey:0px;--es:1;--rot:0deg;--ow:800px;--oh:800px;">
+    <img src="img/animation/9.png" alt="Big Background 1">
+  </div>
+  <div class="obj obj-bg" id="obj-bg-2" style="--cx:0px;--cy:0px;--cs:0;--ex:400px;--ey:0px;--es:1;--rot:0deg;--ow:800px;--oh:800px;">
+    <img src="img/animation/10.png" alt="Big Background 2">
+  </div>
+
+  <!-- PALU HUKUM (1.png) - kiri atas -->
+  <div class="obj" id="obj-palu"
+    style="--cx:-100px;--cy:-160px;--cs:0.6;--ex:-240px;--ey:-160px;--es:0.95;--rot:-35deg;--ow:130px;--oh:130px;">
+    <img src="img/animation/1.png" alt="Palu Hukum">
+  </div>
+
+  <!-- BINTANG EMAS KECIL (2.png) - kiri tengah -->
+  <div class="obj" id="obj-star-small"
+    style="--cx:-140px;--cy:-40px;--cs:0.6;--ex:-140px;--ey:-50px;--es:0.86;--rot:15deg;--ow:60px;--oh:60px;">
+    <img src="img/animation/2.png" alt="Bintang Emas Kecil">
+  </div>
+
+  <!-- KRISTAL HIJAU (5.png) - kiri -->
+  <div class="obj" id="obj-green"
+    style="--cx:-150px;--cy:-70px;--cs:0.6;--ex:-340px;--ey:-60px;--es:1.1;--rot:10deg;--ow:160px;--oh:160px;">
+    <img src="img/animation/5.png" alt="Kristal Hijau">
+  </div>
+
+  <!-- TIKET BALI (6.png) - kiri bawah -->
+  <div class="obj" id="obj-tiket"
+    style="--cx:-140px;--cy:110px;--cs:0.6;--ex:-200px;--ey:130px;--es:0.9;--rot:10deg;--ow:120px;--oh:120px;">
+    <img src="img/animation/6.png" alt="Tiket Bali">
+  </div>
+
+  <!-- KOPER (4.png) - kanan atas -->
+  <div class="obj" id="obj-koper"
+    style="--cx:140px;--cy:-150px;--cs:0.6;--ex:170px;--ey:-140px;--es:0.9;--rot:-5deg;--ow:130px;--oh:130px;">
+    <img src="img/animation/4.png" alt="Koper">
+  </div>
+
+  <!-- BINTANG EMAS BESAR (14.png) - kanan atas tengah -->
+  <div class="obj" id="obj-star-big"
+    style="--cx:140px;--cy:-80px;--cs:0.6;--ex:240px;--ey:-100px;--es:0.84;--rot:5deg;--ow:80px;--oh:80px;">
+    <img src="img/animation/14.png" alt="Bintang Emas Besar">
+  </div>
+
+  <!-- KRISTAL PINK (3.png) - kanan -->
+  <div class="obj" id="obj-pink"
+    style="--cx:150px;--cy:-30px;--cs:0.6;--ex:310px;--ey:-40px;--es:1.15;--rot:-10deg;--ow:180px;--oh:180px;">
+    <img src="img/animation/3.png" alt="Kristal Pink">
+  </div>
+
+  <!-- BUKU MERAH (7.png) - kanan bawah -->
+  <div class="obj" id="obj-buku"
+    style="--cx:130px;--cy:120px;--cs:0.6;--ex:200px;--ey:110px;--es:0.9;--rot:-15deg;--ow:130px;--oh:130px;">
+    <img src="img/animation/7.png" alt="Buku Hukum">
+  </div>
+
+  <!-- EMOJIS EXTRA -->
+  <div class="obj emoji-obj" id="obj-emoji-1"
+    style="--cx:-60px;--cy:-50px;--cs:0.5;--ex:-340px;--ey:160px;--es:1;--rot:-20deg;--ow:80px;--oh:80px;">
+    🚀
+  </div>
+  <div class="obj emoji-obj" id="obj-emoji-2"
+    style="--cx:-70px;--cy:40px;--cs:0.5;--ex:-110px;--ey:-240px;--es:0.8;--rot:15deg;--ow:80px;--oh:80px;">
+    💡
+  </div>
+  <div class="obj emoji-obj" id="obj-emoji-3"
+    style="--cx:50px;--cy:-80px;--cs:0.5;--ex:100px;--ey:-260px;--es:0.9;--rot:25deg;--ow:80px;--oh:80px;">
+    🏝️
+  </div>
+  <div class="obj emoji-obj" id="obj-emoji-4"
+    style="--cx:80px;--cy:60px;--cs:0.5;--ex:340px;--ey:190px;--es:1.1;--rot:-15deg;--ow:80px;--oh:80px;">
+    💸
+  </div>
+  <div class="obj emoji-obj" id="obj-emoji-5"
+    style="--cx:-10px;--cy:100px;--cs:0.5;--ex:-70px;--ey:250px;--es:0.9;--rot:5deg;--ow:80px;--oh:80px;">
+    🤝
+  </div>
+
+  <!-- Decorative lines: positioned at final spots, pop in after scatter -->
+  <div class="deco-line line-8" style="left:14%;top:10%;width:190px;height:82px;">
+    <img src="img/animation/8.png" alt="">
+  </div>
+  <div class="deco-line line-13" style="left:15%;bottom:18%;width:190px;height:74px;">
+    <img src="img/animation/13.png" alt="">
+  </div>
+  <div class="deco-line line-11" style="right:11%;top:16%;width:125px;height:50px;">
+    <img src="img/animation/11.png" alt="">
+  </div>
+  <div class="deco-line line-12" style="right:9%;bottom:11%;width:135px;height:58px;">
+    <img src="img/animation/12.png" alt="">
+  </div>
+
+  <div class="hero-center">
+    <div class="file-wrapper">
+      <div class="file-tab"></div>
+      <div class="file-cover">
+        <div class="file-title-big">Founder<br>Survival Kit</div>
+        <div class="file-sub">on Tourism Marketplace</div>
+        <div class="file-author">by Dinny Maria Pical</div>
+      </div>
+    </div>
+
+    <div class="hero-text-content">
+      <div class="hero-text-inner">
+        <div class="hero-headline"><span>Legal</span> Handbook</div>
+        <div class="hero-byline">on Tourism Marketplace · LOKARA</div>
+        <div class="hero-author">Dinny Maria Pical · 5051241026 · ITS</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="scroll-hint-wrapper">
+    <div class="scroll-hint">
+      <div class="arrow">↓</div>
+      scroll to explore
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-title">⚖️ Founder Survival Kit</div>
+      <div class="sidebar-brand-sub">on Tourism Marketplace</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-item" onclick="showPage('pendahuluan')">
+        <span class="nav-icon">📖</span> Pendahuluan
+      </div>
+      <div class="nav-item" onclick="showPage('profile')">
+        <span class="nav-icon">🌿</span> Startup Profile
+      </div>
+      <div class="nav-item" onclick="toggleNav('nav-reg')">
+        <span class="nav-icon">📋</span> Top Regulations
+        <span class="nav-toggle" id="nav-reg-arrow">▼</span>
+      </div>
+      <div class="nav-children" id="nav-reg">
+        <div class="nav-item nav-sub" onclick="showPage('regulations')">📌 Semua Regulasi</div>
+        <div class="nav-item nav-sub" onclick="showPage('mindmap')">🗺️ Mindmap Summary</div>
+      </div>
+
+      <div class="nav-item" onclick="showPage('checklist')">
+        <span class="nav-icon">✅</span> Founder Checklist
+      </div>
+      <div class="nav-item" onclick="showPage('redflags')">
+        <span class="nav-icon">🚩</span> Legal Red Flags
+      </div>
+      <div class="nav-item" onclick="showPage('contracts')">
+        <span class="nav-icon">📝</span> Contract Needs
+      </div>
+      <div class="nav-item" onclick="showPage('crisis')">
+        <span class="nav-icon">🆘</span> Crisis Survival
+      </div>
+      <div class="nav-item" onclick="showPage('reflection')">
+        <span class="nav-icon">💭</span> Personal Reflection
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- ── PENDAHULUAN ──────────────────────── -->
+    <div class="section-page active" id="page-pendahuluan">
+      <div class="page-header">
+        <div class="page-title">Penda<span>huluan</span></div>
+        <div class="page-desc">Konteks dan tujuan penyusunan Founder Survival Kit sebagai panduan hukum praktis untuk startup digital di Indonesia.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon rose">🌱</div>
+          <div>
+            <div class="card-title">Latar Belakang</div>
+            <div class="card-sub">Mengapa panduan ini penting</div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>Perkembangan ekosistem startup di Indonesia yang semakin pesat membuat para founder tidak hanya dituntut untuk unggul dalam hal bisnis dan inovasi, tetapi juga perlu memiliki pemahaman yang baik terkait aspek hukum. Dalam praktiknya, banyak startup menghadapi berbagai persoalan legal, mulai dari pendirian badan usaha, perlindungan kekayaan intelektual, hingga penyusunan perjanjian kerja sama dan kepatuhan terhadap berbagai regulasi yang berlaku.</p>
+          <p>Tanpa pemahaman hukum yang memadai, keputusan yang diambil berpotensi menimbulkan risiko di kemudian hari. Melalui tugas ini, mahasiswa diminta menyusun <strong>Founder Survival Kit</strong>, yaitu panduan hukum praktis yang merangkum regulasi yang telah dipelajari selama satu semester.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon sage">❓</div>
+          <div>
+            <div class="card-title">Rumusan Masalah</div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>1. Apa saja regulasi utama yang relevan bagi startup digital di Indonesia?</p>
+          <p>2. Bagaimana menghubungkan peraturan hukum yang berlaku dengan situasi bisnis nyata?</p>
+          <p>3. Bagaimana menyusun panduan hukum yang praktis dan aplikatif berbasis regulasi?</p>
+          <p>4. Bagaimana menjelaskan isu-isu hukum dengan bahasa yang mudah dipahami founder non-lawyer?</p>
+          <p>5. Bagaimana mengidentifikasi dan menentukan prioritas risiko hukum dalam operasional startup?</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon gold">🎯</div>
+          <div>
+            <div class="card-title">Tujuan</div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>1. Mengidentifikasi regulasi utama yang relevan bagi startup digital di Indonesia.</p>
+          <p>2. Menganalisis keterkaitan antara peraturan hukum dengan praktik bisnis nyata.</p>
+          <p>3. Menyusun panduan hukum praktis sebagai acuan bagi founder.</p>
+          <p>4. Menyajikan penjelasan isu hukum dengan bahasa sederhana dan mudah dipahami non-lawyer.</p>
+          <p>5. Menunjukkan kemampuan menganalisis serta menentukan prioritas risiko hukum startup.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STARTUP PROFILE ──────────────────── -->
+    <div class="section-page" id="page-profile">
+      <div class="page-header">
+        <div class="page-eyebrow">Startup Profile</div>
+        <div class="page-title"><span>LOKARA</span></div>
+        <div class="page-desc">Local Experience Marketplace yang menghubungkan wisatawan dengan host lokal di seluruh Indonesia.</div>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-tag">🌿 Local Experience Marketplace</div>
+        <div class="profile-name">LOKARA</div>
+        <div class="profile-desc">Platform yang memungkinkan pengguna menemukan aktivitas autentik dan hidden gems, mulai dari workshop kerajinan tradisional, kuliner khas, hingga pengalaman unik yang jarang ditemukan di platform umum.</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-val">B2C</div>
+          <div class="stat-lbl">Model Bisnis</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">2-Side</div>
+          <div class="stat-lbl">Marketplace</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Gen Z</div>
+          <div class="stat-lbl">Target Utama</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">3+</div>
+          <div class="stat-lbl">Revenue Streams</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;" class="card">
+        <div class="card-header">
+          <div class="card-icon rose">💰</div>
+          <div><div class="card-title">Model Revenue</div></div>
+        </div>
+        <div class="prose">
+          <p><strong>Komisi transaksi</strong> dari setiap pemesanan aktivitas host.</p>
+          <p><strong>Service fee</strong>, yaitu biaya layanan kepada pengguna per booking.</p>
+          <p><strong>Featured listing</strong>, fitur promosi berbayar untuk host unggulan.</p>
+          <p><strong>Brand collaboration</strong>, kolaborasi dengan brand & pariwisata lokal.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon sage">🎯</div>
+          <div><div class="card-title">Target Pasar</div></div>
+        </div>
+        <div class="prose">
+          <p>Wisatawan domestik & internasional, khususnya <strong>Gen Z dan milenial</strong> yang mencari pengalaman lokal autentik, serta komunitas kecil yang mengandalkan rekomendasi personal.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REGULATIONS ──────────────────────── -->
+    <div class="section-page" id="page-regulations">
+      <div class="page-header">
+        <div class="page-eyebrow">Top Regulations</div>
+        <div class="page-title">Regulasi yang <span>Wajib</span> Diketahui</div>
+        <div class="page-desc">Klik tiap kartu untuk melihat detail regulasi, kapan digunakan, dan risiko jika diabaikan.</div>
+      </div>
+
+      <div class="reg-grid" id="reg-grid"></div>
+    </div>
+
+    <!-- ── MINDMAP ──────────────────────────── -->
+    <div class="section-page" id="page-mindmap">
+      <div class="page-header">
+        <div class="page-eyebrow">Ringkasan Regulasi</div>
+        <div class="page-title">Mind<span>map</span> Summary</div>
+        <div class="page-desc">Semua regulasi dikelompokkan per kategori dalam bentuk mindmap. Klik tiap regulasi untuk detail lengkap.</div>
+      </div>
+      <div id="mindmap-svg-container"></div>
+    </div>
+
+    <!-- ── FOUNDER CHECKLIST ────────────────── -->
+    <div class="section-page" id="page-checklist">
+      <div class="page-header">
+        <div class="page-eyebrow">Founder Action</div>
+        <div class="page-title">Founder <span>Checklist</span></div>
+        <div class="page-desc">Panduan langkah hukum dari hari pertama hingga scale-up. Klik task untuk menandai selesai.</div>
+      </div>
+
+      <!-- 30 Hari Pertama: Calendar Tabs -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon rose">📅</div>
+          <div><div class="card-title">30 Hari Pertama</div><div class="card-sub">Klik tiap minggu untuk melihat task</div></div>
+        </div>
+
+        <div class="calendar-tabs">
+          <button class="week-tab active" onclick="showWeek(1)">Week 1<br><small>Fondasi Legal</small></button>
+          <button class="week-tab" onclick="showWeek(2)">Week 2<br><small>Administrasi</small></button>
+          <button class="week-tab" onclick="showWeek(3)">Week 3<br><small>Brand & IP</small></button>
+          <button class="week-tab" onclick="showWeek(4)">Week 4<br><small>Operasional</small></button>
+        </div>
+
+        <div class="week-panel active" id="week-1">
+          <div class="week-label">🏛️ Week 1: Fondasi Legal</div>
+          <div id="tasks-1"></div>
+        </div>
+        <div class="week-panel" id="week-2">
+          <div class="week-label">📊 Week 2: Administrasi & Keuangan</div>
+          <div id="tasks-2"></div>
+        </div>
+        <div class="week-panel" id="week-3">
+          <div class="week-label">✨ Week 3: Proteksi Brand & IP</div>
+          <div id="tasks-3"></div>
+        </div>
+        <div class="week-panel" id="week-4">
+          <div class="week-label">⚙️ Week 4: Persiapan Operasional</div>
+          <div id="tasks-4"></div>
+        </div>
+      </div>
+
+      <!-- Other checklist sections -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon sage">👥</div>
+          <div><div class="card-title">Saat Hiring Pertama</div></div>
+        </div>
+        <div id="tasks-hiring"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon gold">🚀</div>
+          <div><div class="card-title">Saat Launch Produk</div></div>
+        </div>
+        <div id="tasks-launch"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon deep">💼</div>
+          <div><div class="card-title">Saat Menerima Investor</div></div>
+        </div>
+        <div id="tasks-investor"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon rose">📈</div>
+          <div><div class="card-title">Saat Scale-Up</div></div>
+        </div>
+        <div id="tasks-scaleup"></div>
+      </div>
+    </div>
+
+    <!-- ── RED FLAGS ────────────────────────── -->
+    <div class="section-page" id="page-redflags">
+      <div class="page-header">
+        <div class="page-eyebrow">Waspada!</div>
+        <div class="page-title">Legal <span>Red Flags</span></div>
+        <div class="page-desc">10 kesalahan hukum paling umum di marketplace wisata. Klik tiap item untuk detail risiko & studi kasus.</div>
+      </div>
+      <div id="flags-container"></div>
+    </div>
+
+    <!-- ── CONTRACTS ────────────────────────── -->
+    <div class="section-page" id="page-contracts">
+      <div class="page-header">
+        <div class="page-eyebrow">Dokumentasi Legal</div>
+        <div class="page-title">Contract <span>Needs</span></div>
+        <div class="page-desc">Daftar kontrak wajib yang harus dimiliki setiap founder. Klik untuk melihat panduan per kontrak.</div>
+      </div>
+      <div class="contract-list" id="contracts-list"></div>
+    </div>
+
+    <!-- ── CRISIS SURVIVAL ──────────────────── -->
+    <div class="section-page" id="page-crisis">
+      <div class="page-header">
+        <div class="page-eyebrow">Panduan Krisis</div>
+        <div class="page-title">Crisis <span>Survival</span> Section</div>
+        <div class="page-desc">Langkah konkret menghadapi krisis paling umum di marketplace wisata. Pilih skenario di bawah.</div>
+      </div>
+
+      <div id="crisis-tabs-wrapper">
+        <div class="crisis-tabs" id="crisis-tabs"></div>
+      </div>
+      <div id="crisis-panels"></div>
+    </div>
+
+    <!-- ── REFLECTION ───────────────────────── -->
+    <div class="section-page" id="page-reflection">
+      <div class="page-header">
+        <div class="page-eyebrow">Personal Note</div>
+        <div class="page-title">Founder <span>Reflection</span></div>
+        <div class="page-desc">Refleksi personal dalam membangun LOKARA dari perspektif hukum yang telah dipelajari.</div>
+      </div>
+
+      <!-- Interactive Tab Navigation -->
+      <div style="display:flex;gap:.6rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <button class="reflect-tab-btn active" onclick="showReflect(0)" style="padding:.5rem 1.2rem;border-radius:30px;border:2px solid var(--rose);background:var(--rose);color:white;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Poppins',sans-serif;">⚠️ Risiko Terbesar</button>
+        <button class="reflect-tab-btn" onclick="showReflect(1)" style="padding:.5rem 1.2rem;border-radius:30px;border:2px solid var(--blush);background:white;color:var(--text-light);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Poppins',sans-serif;">💡 Pelajaran Terpenting</button>
+        <button class="reflect-tab-btn" onclick="showReflect(2)" style="padding:.5rem 1.2rem;border-radius:30px;border:2px solid var(--blush);background:white;color:var(--text-light);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Poppins',sans-serif;">🔮 Relevansi Masa Depan</button>
+      </div>
+
+      <div id="reflect-panel-0" class="reflect-panel">
+        <div class="reflect-card">
+          <div class="reflect-icon">⚠️</div>
+          <div class="reflect-title">Risiko Terbesar</div>
+          <div class="reflect-body">
+            <p>Membangun LOKARA berarti membangun kepercayaan dari dua sisi sekaligus: wisatawan yang menitipkan pengalamannya, dan host lokal yang menitipkan mata pencahariannya. Risiko terbesar bukan pada teknologi atau kompetitor, melainkan pada hal-hal hukum yang tidak diantisipasi sejak awal.</p>
+            <p style="margin-top:.8rem;">Tiga risiko yang paling perlu diwaspadai:</p>
+            <p style="margin-top:.5rem;">1. <strong>Insiden tanpa perlindungan hukum.</strong> Satu kejadian keselamatan selama aktivitas host, tanpa Mitra Agreement dan klausul batasan tanggung jawab yang jelas, bisa menghapus kepercayaan dalam semalam.</p>
+            <p style="margin-top:.4rem;">2. <strong>Kehilangan kendali atas produk sendiri.</strong> Konflik internal pendiri yang tidak diantisipasi, atau IP platform yang ternyata tidak sepenuhnya milik perusahaan.</p>
+            <p style="margin-top:.4rem;">3. <strong>Beroperasi di zona abu-abu izin.</strong> Marketplace experience lokal belum punya regulasi spesifik di Indonesia. LOKARA harus proaktif menetapkan standarnya sendiri.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="reflect-panel-1" class="reflect-panel" style="display:none;">
+        <div class="reflect-card">
+          <div class="reflect-icon">💡</div>
+          <div class="reflect-title">Pelajaran Terpenting</div>
+          <div class="reflect-body">
+            <p>Pelajaran terbesar dari proses ini sederhana: <strong>hukum bukan hambatan untuk bergerak cepat, hukum adalah yang membuat gerakan cepat itu berkelanjutan.</strong> Startup yang skip urusan hukum bukan berarti bergerak lebih cepat, mereka hanya menunda masalah yang biayanya jauh lebih besar di kemudian hari.</p>
+            <p style="margin-top:.8rem;">Yang paling membekas untuk LOKARA adalah pentingnya memposisikan platform sebagai <em>perantara</em> sejak hari pertama. Ini bukan sekadar kalimat di dokumen hukum, tapi harus tercermin dalam tiga hal:</p>
+            <p style="margin-top:.5rem;">1. Cara berkomunikasi kepada pengguna dan host sehari-hari.</p>
+            <p style="margin-top:.4rem;">2. Struktur setiap kontrak dan kebijakan yang dibuat platform.</p>
+            <p style="margin-top:.4rem;">3. Narasi yang dibangun kepada investor dan publik dari hari pertama.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="reflect-panel-2" class="reflect-panel" style="display:none;">
+        <div class="reflect-card">
+          <div class="reflect-icon">🔮</div>
+          <div class="reflect-title">Relevansi Masa Depan</div>
+          <div class="reflect-body">
+            <p>Tiga tren hukum yang akan paling membentuk perjalanan LOKARA ke depan adalah regulasi data, kompleksitas izin daerah, dan ekspektasi host terhadap kepastian hukum. Ketiganya perlu diantisipasi sejak sekarang.</p>
+            <p style="margin-top:.8rem;">Hal-hal yang perlu dipersiapkan:</p>
+            <p style="margin-top:.5rem;">1. <strong>Regulasi data akan semakin ketat.</strong> UU PDP mulai ditegakkan dengan sanksi nyata. LOKARA yang tumbuh berarti data yang dikelola semakin besar. Investasi di keamanan data adalah aset kepercayaan jangka panjang.</p>
+            <p style="margin-top:.4rem;">2. <strong>Ekspansi daerah berarti kompleksitas izin yang berlipat.</strong> Setiap daerah punya dinas pariwisata dengan ketentuannya sendiri. Pendekatan kepatuhan lokal yang sistematis menentukan apakah LOKARA bisa masuk 5 kota atau 50 kota.</p>
+            <p style="margin-top:.4rem;">3. <strong>Host berkualitas butuh kepastian hukum.</strong> Host lokal terbaik akan memilih platform yang memberikan kejelasan soal pembayaran, perlindungan, dan penyelesaian masalah. Kerangka hukum yang kuat menjadi daya tarik bagi host serius.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────
+const regulations = [
+  {
+    icon:'🏛️', title:'UU Perseroan Terbatas', color:'#cd6184',
+    tag:'Legalitas Perusahaan', law:'UU No. 40/2007',
+    summary:'Mengatur pendirian dan operasional PT di Indonesia. Membuat bisnis memiliki status badan hukum terpisah dari pemiliknya.',
+    when:'Sejak pendirian PT & sepanjang bisnis berjalan. Diperlukan saat perubahan direksi, penambahan modal, atau kerja sama.',
+    risks:['Status hukum perusahaan tidak jelas','Aset pribadi ikut menanggung risiko bisnis','Kontrak bisa lemah atau tidak sah'],
+    note:'Ini yang bikin kamu dan bisnis kamu jadi "beda entitas". Tanpa ini, utang bisnis = utang pribadi.',
+    keyPoints:['Memisahkan aset pribadi dan perusahaan','Mengatur peran direksi & komisaris','Dasar hukum kontrak dan transaksi']
+  },
+  {
+    icon:'📜', title:'KUHPerdata', color:'#97a273',
+    tag:'Kontrak & Perjanjian', law:'Kitab UU Hukum Perdata',
+    summary:'Mengatur hubungan hukum antar pihak terkait perjanjian, hak, dan kewajiban. Dasar utama pembuatan dan pelaksanaan kontrak.',
+    when:'Setiap kali membuat perjanjian, saat kontrak dijalankan, atau saat terjadi sengketa.',
+    risks:['Kontrak bisa dibatalkan jika tidak memenuhi syarat sah','Tidak punya dasar hukum kuat untuk menuntut hak','Terikat klausul yang merugikan'],
+    note:'Semua kontrak kamu berdiri di atas ini. Kalau nggak ngerti dasarnya, kontrak yang kamu tanda tangan bisa jadi bumerang.',
+    keyPoints:['Syarat sah kontrak: sepakat, cakap, objek jelas, tidak melanggar hukum','Dasar menuntut ganti rugi saat wanprestasi','Acuan klausul penalti & force majeure']
+  },
+  {
+    icon:'🔐', title:'UU PDP', color:'#ffbd59',
+    tag:'Perlindungan Data', law:'UU No. 27/2022',
+    summary:'Mengatur perlindungan data pribadi dalam pengumpulan, penggunaan, penyimpanan, dan pembagian data oleh bisnis.',
+    when:'Sejak pengguna mulai mengisi form/mendaftar layanan, saat fitur mengolah data sensitif, dan saat bekerja sama dengan pihak ketiga.',
+    risks:['Denda sampai 2% dari pendapatan global','Penjara sampai 6 tahun atau denda Rp6 miliar','Kehilangan kepercayaan pengguna'],
+    note:'Kalau bisnis menyimpan data seperti nama, email, atau nomor HP — UU ini langsung berlaku!',
+    keyPoints:['Wajib ada persetujuan pengguna sebelum ambil data','Berlaku untuk semua bisnis yang mengelola data','Wajib lapor kebocoran data dalam 14 hari kerja']
+  },
+  {
+    icon:'💻', title:'UU ITE', color:'#cd6184',
+    tag:'Teknologi Digital', law:'UU No. 11/2008 jo. 19/2016',
+    summary:'Mengatur aktivitas dan transaksi elektronik, termasuk dokumen digital, tanda tangan elektronik, dan konten internet.',
+    when:'Saat membangun platform user-generated content, mengirim dokumen digital, dan membuat konten marketing online.',
+    risks:['Pidana sampai 12 tahun','Platform bisa diblokir Kominfo','Transaksi digital bisa dianggap tidak sah'],
+    note:'UU yang paling sering bikin orang kaget. Konten di platform kamu = tanggung jawab kamu.',
+    keyPoints:['Dokumen & tanda tangan elektronik punya kekuatan hukum','Platform bertanggung jawab atas konten pengguna','Mengatur larangan konten ilegal di internet']
+  },
+  {
+    icon:'🛡️', title:'UU Perlindungan Konsumen', color:'#97a273',
+    tag:'Hak Konsumen', law:'UU No. 8/1999',
+    summary:'Mengatur hak dan kewajiban konsumen serta pelaku usaha dalam transaksi barang dan jasa.',
+    when:'Saat menyusun T&C dan kebijakan refund, membuat iklan, serta menangani komplain dan sengketa konsumen.',
+    risks:['Denda hingga Rp2 miliar dan pencabutan izin usaha','Gugatan class action dari konsumen','Wajib menarik produk jika ada cacat'],
+    note:'T&C yang nguntungin kamu saja dan merugikan user? Bisa batal demi hukum.',
+    keyPoints:['Hak konsumen tidak bisa dihilangkan lewat T&C','Iklan & klaim produk harus jujur','Dasar gugatan massal dari konsumen']
+  },
+  {
+    icon:'👷', title:'UU Ketenagakerjaan', color:'#254117',
+    tag:'SDM & Tim', law:'UU No. 13/2003 & PP 35/2021',
+    summary:'Mengatur hubungan kerja antara perusahaan dan pekerja, termasuk jenis kontrak, upah, jam kerja, dan perlindungan tenaga kerja.',
+    when:'Sejak rekrut karyawan pertama, saat promosi/mutasi/PHK, dan pengurusan BPJS.',
+    risks:['PHK dianggap tidak sah → wajib bayar gaji selama sengketa','Denda/pidana terkait upah minimum/K3','Risiko sengketa dan mogok kerja'],
+    note:'Rekrut orang pertama tanpa kontrak yang benar = bom waktu yang meledak saat PHK.',
+    keyPoints:['Mengatur PKWT/PKWTT, upah, jam kerja, cuti, K3','Prosedur PHK harus sesuai hukum','Berlaku untuk seluruh hubungan kerja']
+  },
+  {
+    icon:'™️', title:'UU Merek', color:'#cd6184',
+    tag:'HKI: Brand', law:'UU No. 20/2016',
+    summary:'Mengatur perlindungan hukum atas merek dagang, termasuk nama, logo, atau simbol identitas produk/jasa.',
+    when:'Sebelum produk diluncurkan, sebelum ekspansi, dan saat proses pendanaan (due diligence).',
+    risks:['Harus ganti nama setelah brand berkembang','Digugat pemilik merek terdaftar','Tidak bisa melawan produk tiruan'],
+    note:'Daftar merek SEKARANG. Sebelum launch. Bukan setelah kamu viral.',
+    keyPoints:['Merek terdaftar punya hak eksklusif','First-to-file: siapa daftar lebih dulu, dialah pemilik sah','Merek adalah aset bisnis yang bisa dijual/dilisensikan']
+  },
+  {
+    icon:'©️', title:'UU Hak Cipta', color:'#97a273',
+    tag:'HKI: Karya Digital', law:'UU No. 28/2014',
+    summary:'Melindungi karya intelektual seperti software, desain, konten, dan karya tulis dari penjiplakan.',
+    when:'Saat merekrut developer/desainer (IP assignment), memakai aset pihak ketiga, dan saat terjadi penjiplakan.',
+    risks:['Kehilangan hak atas karya dari freelancer','Digugat karena pakai aset tanpa lisensi','Konten bisa di-takedown (DMCA)'],
+    note:'Kode yang ditulis developer kamu bisa jadi milik mereka kalau kontraknya nggak bener.',
+    keyPoints:['Hak cipta otomatis berlaku saat karya dibuat, tanpa perlu pendaftaran','Melindungi karya dari penjiplakan','Menentukan kepemilikan karya karyawan/freelancer']
+  },
+  {
+    icon:'💡', title:'UU Paten', color:'#ffbd59',
+    tag:'HKI: Inovasi', law:'UU No. 13/2016',
+    summary:'Melindungi invensi atau inovasi teknis dengan memberikan hak monopoli kepada pemegang paten dalam jangka waktu tertentu.',
+    when:'Saat memiliki inovasi teknologi yang belum pernah ada sebelumnya, sebelum pitching ke investor.',
+    risks:['Inovasi bisa ditiru tanpa bisa dicegah','Risiko gugatan paten yang mahal','Posisi bisnis melemah dalam kerjasama/akuisisi'],
+    note:'Relevan kalau kamu punya inovasi teknologi yang belum pernah ada. Jangan pitching dulu sebelum daftar.',
+    keyPoints:['Hak monopoli penggunaan invensi hingga 20 tahun','Melindungi inovasi dari peniruan','Paten sederhana: 10 tahun, paten biasa: 20 tahun']
+  },
+  {
+    icon:'🤫', title:'UU Rahasia Dagang', color:'#cd6184',
+    tag:'HKI: Kerahasiaan', law:'UU No. 30/2000',
+    summary:'Melindungi informasi bisnis rahasia seperti formula, algoritma, strategi, dan data pelanggan dari penyalahgunaan.',
+    when:'Saat rekrut karyawan/kerja sama dengan NDA, berbagi data sensitif ke investor/vendor, dan saat mantan karyawan pindah ke kompetitor.',
+    risks:['Rahasia bisnis bisa bocor ke kompetitor','Sulit menuntut tanpa NDA','Kehilangan keunggulan bisnis'],
+    note:'NDA bukan formalitas. Itu satu-satunya perlindungan kamu untuk hal yang nggak bisa dipatenkan.',
+    keyPoints:['Melindungi informasi rahasia bisnis','Berlaku selama tetap dirahasiakan (tanpa batas waktu)','Lebih sederhana & cepat dibanding paten']
+  },
+  {
+    icon:'💰', title:'Regulasi Pajak', color:'#97a273',
+    tag:'Keuangan', law:'UU KUP & PP 23/2018',
+    summary:'Mengatur kewajiban pajak perusahaan seperti NPWP, pelaporan SPT, dan pembayaran pajak sejak bisnis berdiri.',
+    when:'Sejak perusahaan terdaftar (urus NPWP), saat membayar gaji karyawan (PPh 21), dan saat menerima investasi/grant.',
+    risks:['Denda 200% dari pajak kurang bayar + bunga 2%/bulan','Rekening perusahaan bisa diblokir','Pidana hingga 6 tahun atas penggelapan pajak'],
+    note:'DJP nggak akan sabar nunggu kamu "siap". Mulai urus pajak dari hari pertama.',
+    keyPoints:['NPWP, SPT, dan pajak wajib sejak perusahaan berdiri','Tarif pajak ringan UMKM/startup: PP 23/2018 (0.5% omzet)','PPN marketplace wajib dipungut sejak 2020 (PMK 48/2020)']
+  },
+  {
+    icon:'🏢', title:'Regulasi Sektoral', color:'#254117',
+    tag:'Industri Spesifik', law:'UU Pariwisata No. 10/2009',
+    summary:'Mengatur izin dan aturan khusus sesuai bidang industri yang harus dipatuhi sebelum bisnis berjalan.',
+    when:'Sebelum launching produk, saat mengubah model bisnis/layanan, dan saat ekspansi ke wilayah/negara lain.',
+    risks:['Bisnis bisa dihentikan oleh regulator','Denda dan sanksi hukum','Investor bisa mundur, reputasi rusak'],
+    note:'Tiap industri punya "aturan tambahannya sendiri". Identifikasi izin spesifik bisnismu dari hari pertama.',
+    keyPoints:['Setiap sektor punya izin & regulator sendiri (OJK, BPOM, Kemenpar)','Marketplace wisata: izin per kategori aktivitas','Tanpa izin, bisnis tidak bisa beroperasi secara legal']
+  }
+];
+
+const tasks = {
+  1: ['Menetapkan badan hukum berbentuk PT','Menyepakati Founder Agreement sejak awal','Membuat akta pendirian melalui notaris','Mendaftarkan perusahaan hingga memperoleh SK pengesahan','Menyediakan template NDA untuk kebutuhan eksternal'],
+  2: ['Mengurus NPWP perusahaan di KPP','Membuka rekening bank atas nama perusahaan','Melakukan konsultasi awal dengan konsultan pajak','Menyusun struktur komisi yang memperhitungkan komponen PPN'],
+  3: ['Mengecek ketersediaan nama merek di PDKI','Mendaftarkan merek di DJKI (kelas 39 & 42)','Memastikan kontrak developer/desainer memuat klausul IP Assignment'],
+  4: ['Memetakan izin sektoral per aktivitas','Melakukan konsultasi dengan dinas pariwisata','Menyediakan template Host/Mitra Agreement','Menyusun SOP dasar penanganan komplain'],
+  hiring: ['Menyediakan template PKWT sesuai UU Cipta Kerja','Memastikan kontrak kerja memuat klausul NDA dan IP Assignment','Mencantumkan job description secara jelas dalam kontrak','Menetapkan gaji sesuai UMR/UMK yang berlaku','Menyusun sistem penggajian yang mencakup pemotongan PPh 21','Mendaftarkan karyawan ke BPJS Ketenagakerjaan dan Kesehatan'],
+  launch: ['Menyusun Terms of Service yang memposisikan platform sebagai perantara','Menyusun Privacy Policy sesuai UU PDP No. 27/2022','Menampilkan kebijakan pembatalan & refund secara jelas sebelum pembayaran','Menyediakan dan menerapkan Host/Mitra Agreement saat onboarding','Memetakan dan mengkonsultasikan izin sektoral sesuai aktivitas','Menyusun sistem pembayaran yang memperhitungkan komponen PPN','Menyediakan SOP penanganan komplain pengguna dan mitra'],
+  investor: ['Memastikan seluruh IP platform dimiliki oleh perusahaan (bukan individu)','Menyusun cap table yang rapi dan terdokumentasi','Memastikan kontrak karyawan dan developer memuat klausul IP Assignment','Melakukan review Founder Agreement dengan vesting yang berjalan','Menggunakan NDA sebelum berbagi informasi dengan investor','Mendaftarkan merek dan memastikan bukti kepemilikan tersedia','Mengkonsultasikan struktur investasi dengan pihak legal','Menyelesaikan seluruh kewajiban pajak tanpa tunggakan'],
+  scaleup: ['Melakukan audit kepatuhan kontrak mitra agar tetap relevan dengan skala bisnis','Mereview dan memperbarui T&C serta Privacy Policy secara berkala','Memetakan ulang izin sektoral saat ada ekspansi aktivitas atau wilayah','Menunjuk Data Protection Officer (DPO) sesuai kewajiban UU PDP','Menyediakan tim atau konsultan hukum untuk review kontrak besar','Melakukan audit keamanan data secara berkala','Mendaftarkan merek di negara tujuan ekspansi','Menyesuaikan sistem pajak dengan pertumbuhan volume transaksi']
+};
+
+const redFlags = [
+  {
+    title:'Tidak Membuat Perjanjian dengan Mitra Penyelenggara',
+    sub:'Hubungan platform ↔ host tanpa kontrak adalah risiko terbesar',
+    risk:'Platform dapat ikut digugat atas insiden saat aktivitas. Sengketa komisi tidak memiliki dasar penyelesaian yang jelas. Platform dianggap penyelenggara, bukan perantara (UU ITE Pasal 21, UU Konsumen Pasal 19, KUHPerdata Pasal 1243).',
+    case:'Airbnb & Kerusakan Properti (AS, 2011): Kontrak host yang ambigu membuat Airbnb sempat menolak klaim kerusakan properti, berujung viral dan terpaksa mengeluarkan Host Guarantee $1 juta yang sebenarnya bisa dihindari dengan kontrak jelas sejak awal.',
+    tip:'Setiap mitra wajib menandatangani perjanjian yang menegaskan mereka adalah penyelenggara, bukan platform.'
+  },
+  {
+    title:'Belum Mengurus Izin Sektoral Pariwisata',
+    sub:'Bisnis jalan, izin belum ada = operasi ilegal',
+    risk:'Operasional dapat dihentikan paksa oleh regulator. Sulit mendapatkan kepercayaan investor karena status legal tidak jelas. Mitra dan pengguna dapat menuntut ganti rugi (UU Pariwisata No. 10/2009 Pasal 63, KUHPerdata Pasal 1243).',
+    case:'Go-Jek & Grab (Indonesia, 2015–2017): Keduanya beroperasi sebelum regulasi ojek online tersedia. Hasilnya: demonstrasi besar, larangan operasi di beberapa daerah, dan negosiasi panjang dengan pemerintah.',
+    tip:'Petakan kebutuhan izin per kategori aktivitas sejak awal sebelum platform diluncurkan.'
+  },
+  {
+    title:'Terms of Service yang Terlalu Generik',
+    sub:'T&C generik yang tidak lindungi platform sama sekali',
+    risk:'Klausul tanggung jawab yang lemah → platform dianggap bertanggung jawab penuh. T&C yang tidak memposisikan platform sebagai perantara → potensi gugatan lebih besar. Klausul sepihak dapat dinyatakan batal demi hukum (UU Konsumen Pasal 18 & 19).',
+    case:'Tokopedia & Sengketa Produk Palsu (Indonesia, 2018): Tuntutan konsumen mendorong pertanyaan apakah T&C cukup kuat memposisikan Tokopedia sebagai perantara. Berujung revisi besar kebijakan perlindungan pembeli.',
+    tip:'T&C harus secara eksplisit menyatakan platform adalah perantara, bukan penyelenggara aktivitas.'
+  },
+  {
+    title:'Merek Belum Didaftarkan Sebelum Launch',
+    sub:'Nama dan logo yang belum dilindungi adalah undangan rebutan',
+    risk:'Pihak lain dapat mendaftarkan nama/logo serupa lebih dulu. Dipaksa ganti nama setelah brand dikenal. Digugat pemegang merek terdaftar meski lebih dulu menggunakan (UU Merek No. 20/2016 Pasal 3 & 83).',
+    case:'Geprek Bensu vs I AM Geprek Bensu (Indonesia, 2019): Ruben Onsu mendaftarkan mereknya, namun pihak lain ternyata sudah lebih dulu mendaftarkan nama yang sangat mirip. Persidangan berlangsung panjang di berbagai tingkat pengadilan.',
+    tip:'Daftarkan merek di DJKI sebelum platform diluncurkan. Prioritaskan kelas 39 (jasa perjalanan) dan kelas 42 (jasa teknologi platform).'
+  },
+  {
+    title:'Kontrak Developer Tanpa Klausul IP Assignment',
+    sub:'Kode yang kamu bayar bisa jadi bukan milikmu',
+    risk:'Developer dapat mengklaim kepemilikan kode platform. Platform harus "membeli kembali" IP dari mantan developer dengan harga jauh lebih tinggi. Investor akan menemukan masalah ini saat due diligence (UU Hak Cipta No. 28/2014 Pasal 36).',
+    case:'Sengketa IP Startup Lokal (Indonesia, berbagai tahun): Beberapa startup menghadapi situasi di mana developer freelance mengklaim sebagian kepemilikan atas kode yang dibuat karena tidak ada klausul IP assignment di kontrak awal.',
+    tip:'Setiap kontrak dengan developer, baik penuh waktu, paruh waktu, maupun freelance, wajib mencantumkan klausul Work for Hire.'
+  },
+  {
+    title:'Tidak Ada Kebijakan Pembatalan yang Jelas',
+    sub:'Sumber utama sengketa konsumen di marketplace',
+    risk:'Platform dapat digugat atas kerugian konsumen akibat pembatalan yang tidak ditangani jelas. Tidak ada dasar penyelesaian yang jelas saat terjadi perselisihan refund. Reputasi platform rusak karena keluhan yang viral (UU Konsumen Pasal 4 & 19).',
+    case:'Traveloka & Gelombang Refund COVID (Indonesia, 2020): Platform yang sudah memiliki kebijakan refund yang jelas berhasil melewati krisis ini dengan relatif baik. Yang tidak siap kehilangan kepercayaan pengguna dalam semalam.',
+    tip:'Buat matriks kebijakan pembatalan yang jelas: oleh wisatawan (H-7, H-3, H-1), oleh mitra, dan skenario force majeure. Tampilkan sebelum pengguna menekan tombol bayar.'
+  },
+  {
+    title:'Mengabaikan Perlindungan Data Pengguna',
+    sub:'Data wisatawan dan host adalah aset dan kewajiban',
+    risk:'Denda administratif hingga 2% dari pendapatan tahunan global. Sanksi pidana hingga 6 tahun penjara atau denda hingga Rp 6 miliar. Kehilangan kepercayaan pengguna secara permanen (UU PDP No. 27/2022 Pasal 57, 67–68).',
+    case:'Tokopedia Data Breach (Indonesia, 2020): Data 91 juta pengguna bocor dan dijual di dark web. Dengan berlakunya UU PDP, konsekuensi kejadian serupa kini jauh lebih berat secara hukum.',
+    tip:'Implementasikan enkripsi data sensitif, batasi akses internal, buat Privacy Policy yang transparan, dan siapkan SOP respons breach termasuk notifikasi ke regulator dalam 14 hari kerja.'
+  },
+  {
+    title:'Founder Agreement Tidak Dibuat di Awal',
+    sub:'Co-founder dispute adalah pembunuh startup nomor satu',
+    risk:'Tidak ada dasar hukum yang jelas saat terjadi konflik kepemilikan saham. Deadlock pengambilan keputusan dapat melumpuhkan operasional. Investor akan menghindari perusahaan dengan struktur kepemilikan tidak jelas (UU PT No. 40/2007 Pasal 61).',
+    case:'Facebook vs Eduardo Saverin (AS, 2004–2012): Ketidakjelasan perjanjian awal antar pendiri berujung pada konflik hukum besar yang berakhir dengan settlement senilai miliaran dolar.',
+    tip:'Founder Agreement harus ditandatangani sebelum satu baris kode ditulis. Minimal mencakup: pembagian equity, vesting schedule, peran masing-masing pendiri, dan mekanisme jika ada yang keluar.'
+  },
+  {
+    title:'Kontrak Karyawan Pertama Dibuat Asal-asalan',
+    sub:'PKWT yang salah = bom waktu saat PHK',
+    risk:'PHK dapat dinyatakan tidak sah → perusahaan wajib membayar upah selama sengketa berlangsung. Status PKWT dapat berubah menjadi PKWTT → kewajiban pesangon lebih besar. Tidak ada klausul IP assignment → kepemilikan aset digital dipersoalkan (UU Ketenagakerjaan Pasal 155, PP 35/2021).',
+    case:'Gelombang PHK Startup Indonesia (2022–2023): Banyak kasus di mana karyawan menuntut kompensasi lebih besar karena kontrak awal tidak memenuhi ketentuan UU Ketenagakerjaan. Beberapa perusahaan terpaksa membayar jauh lebih besar dari yang direncanakan.',
+    tip:'Gunakan template PKWT yang sesuai UU Cipta Kerja 2023. Cantumkan deskripsi pekerjaan spesifik, klausul kerahasiaan, dan IP assignment.'
+  },
+  {
+    title:'Mengabaikan Kewajiban Pajak Sejak Hari Pertama',
+    sub:'DJP tidak akan turun tangan sampai kamu siap',
+    risk:'Denda 200% dari pajak kurang bayar + bunga 2% per bulan. Rekening perusahaan dapat diblokir otoritas pajak. Pidana hingga 6 tahun atas penggelapan pajak (UU KUP Pasal 13, 20, 39).',
+    case:'Kewajiban PPN Marketplace (Indonesia, 2020): PMK 48/2020 mewajibkan marketplace memungut PPN mulai 2020. Platform yang tidak siap harus ubah sistem besar-besaran dalam waktu singkat, mengganggu operasional dan membingungkan mitra seller.',
+    tip:'Komisi marketplace punya kewajiban PPN dan potensi withholding tax ke mitra. Konsultasikan dengan konsultan pajak yang paham bisnis digital sejak perusahaan berdiri.'
+  }
+];
+
+const contracts = [
+  {
+    icon:'🤐', title:'NDA', sub:'Non-Disclosure Agreement',
+    body:`<p><strong>Fungsi:</strong> Memastikan informasi bisnis yang kamu bagikan tidak bisa dibawa keluar begitu saja. Ini dokumen pertama yang perlu ada sebelum diskusi serius dengan siapapun, termasuk investor, calon karyawan, mitra teknologi, atau vendor.</p>
+    <div class="divider"></div>
+    <p><strong>Elemen wajib dalam NDA:</strong></p>
+    <p>• Definisi "informasi rahasia" yang spesifik</p>
+    <p>• Jangka waktu kerahasiaan (minimal 2-3 tahun)</p>
+    <p>• Pengecualian informasi yang sudah publik</p>
+    <p>• Mekanisme penyelesaian sengketa</p>
+    <div class="divider"></div>
+    <div class="tip-box"><strong>💡 Catatan untuk LOKARA:</strong> NDA penting terutama saat onboarding mitra distribusi atau berdiskusi dengan investor tentang model bisnis dan strategi ekspansi.</div>`,
+    template: 'https://nondisclosureagreement.com/'
+  },
+  {
+    icon:'🤝', title:'Founder Agreement', sub:'Perjanjian Antar Pendiri',
+    body:`<p><strong>Fungsi:</strong> Kontrak yang paling sering dilupakan di awal, tapi paling menyakitkan kalau tidak ada. Mengatur hubungan antar pendiri: pembagian saham, peran, vesting schedule, dan skenario kalau ada yang keluar.</p>
+    <div class="divider"></div>
+    <p><strong>Elemen wajib dalam Founder Agreement:</strong></p>
+    <p>• Pembagian equity yang jelas dan disepakati semua pihak</p>
+    <p>• Vesting schedule (umumnya 4 tahun, 1 tahun cliff)</p>
+    <p>• Peran dan tanggung jawab masing-masing pendiri</p>
+    <p>• Mekanisme jika ada pendiri yang keluar (buyout provision)</p>
+    <p>• Mekanisme pengambilan keputusan & penyelesaian deadlock</p>
+    <div class="divider"></div>
+    <div class="tip-box"><strong>💡 Catatan untuk LOKARA:</strong> Marketplace wisata yang membutuhkan banyak keahlian berbeda (teknologi, operasional, marketing) membuat kejelasan peran dan kepemilikan antar pendiri sangat krusial sejak hari pertama.</div>`,
+    template: 'https://www.scribd.com/document/639388099/founders-agreement-05-en-id'
+  },
+  {
+    icon:'📄', title:'Employment Agreement', sub:'Kontrak Kerja Karyawan',
+    body:`<p><strong>Fungsi:</strong> Kontrak kerja yang sesuai regulasi bukan sekadar formalitas. PKWT (kontrak waktu tertentu) umum dipakai di awal startup. Yang sering jadi masalah adalah kontrak yang terburu-buru dan tidak lengkap terutama soal klausul kerahasiaan dan kepemilikan karya.</p>
+    <div class="divider"></div>
+    <p><strong>Elemen wajib:</strong></p>
+    <p>• Jenis kontrak: PKWT (waktu tertentu) atau PKWTT (tetap)</p>
+    <p>• Deskripsi pekerjaan yang spesifik</p>
+    <p>• Gaji sesuai UMR/UMK berlaku</p>
+    <p>• Klausul kerahasiaan (NDA)</p>
+    <p>• Klausul IP Assignment (Work for Hire)</p>
+    <div class="divider"></div>
+    <div class="tip-box"><strong>💡 Catatan untuk LOKARA:</strong> Setiap karyawan yang mengerjakan kode, konten, atau desain platform harus punya klausul IP assignment yang jelas supaya kepemilikan aset digital perusahaan tidak dipertanyakan di kemudian hari.</div>`,
+    template: 'https://www.nextdocs.io/id/templates/contract/employment'
+  },
+  {
+    icon:'🏪', title:'Host/Mitra Agreement', sub:'Perjanjian dengan Mitra Penyelenggara',
+    body:`<p><strong>Fungsi:</strong> Perjanjian yang menegaskan posisi hukum masing-masing pihak. Mitra adalah penyelenggara, platform adalah perantara. Klausul ini adalah perlindungan utama platform dari tuntutan atas kejadian di lapangan.</p>
+    <div class="divider"></div>
+    <p><strong>Elemen wajib:</strong></p>
+    <p>• Klausul positioning: mitra sebagai penyelenggara, bukan platform</p>
+    <p>• Struktur komisi dan mekanisme pembayaran</p>
+    <p>• Standar kualitas aktivitas dan kewajiban mitra</p>
+    <p>• Klausul pembatalan dan konsekuensinya</p>
+    <p>• Mekanisme penyelesaian sengketa</p>
+    <div class="divider"></div>
+    <div class="tip-box"><strong>💡 Catatan untuk LOKARA:</strong> Ini adalah kontrak paling kritis untuk marketplace wisata. Tanpa ini, platform berpotensi ikut bertanggung jawab atas setiap kejadian yang terjadi di lapangan.</div>`,
+    template: 'https://contractbook.com/templates/partnership-agreement'
+  },
+  {
+    icon:'📋', title:'Terms of Service + Privacy Policy', sub:'Dokumen Kebijakan Platform',
+    body:`<p><strong>Fungsi:</strong> Dua dokumen yang paling sering di-scroll tanpa dibaca, tapi paling penting kalau ada sengketa. ToS mengatur hak, kewajiban, dan batasan tanggung jawab platform. Privacy Policy mengatur data pengguna sesuai UU PDP.</p>
+    <div class="divider"></div>
+    <p><strong>Elemen kritis dalam ToS untuk marketplace wisata:</strong></p>
+    <p>• Klausul platform sebagai perantara (bukan penyelenggara)</p>
+    <p>• Batas tanggung jawab platform (limitation of liability)</p>
+    <p>• Kebijakan pembatalan dan refund yang jelas</p>
+    <p>• Mekanisme penyelesaian sengketa</p>
+    <div class="divider"></div>
+    <p><strong>Elemen kritis dalam Privacy Policy (sesuai UU PDP No. 27/2022):</strong></p>
+    <p>• Jenis data yang dikumpulkan</p>
+    <p>• Tujuan penggunaan data</p>
+    <p>• Hak pengguna (akses, koreksi, hapus data)</p>
+    <p>• Prosedur notifikasi kebocoran data</p>
+    <div class="divider"></div>
+    <div class="tip-box"><strong>💡 Catatan untuk LOKARA:</strong> Klausul paling kritis adalah yang memposisikan platform sebagai perantara. Tanpa klausul ini, platform berpotensi ikut bertanggung jawab atas setiap kejadian di lapangan.</div>`,
+    template: 'https://www.docusign.com/templates/service-contract',
+    template2: { label: '📄 Contoh Template Privacy Policy ↗', url: 'https://www.nextdocs.io/id/templates/policy/privacy' }
+  }
+];
+
+const crisisList = [
+  {
+    title: '🔐 Data Breach',
+    steps: [
+      { t:'Isolasi sistem (1 jam pertama)', b:'Putus akses sistem yang terkompromisasi, aktifkan tim respons insiden, dan mulai dokumentasikan scope breach: data apa, berapa record, dan sejak kapan.' },
+      { t:'Asesmen & containment (24 jam)', b:'Identifikasi sumber breach, pastikan celah sudah ditutup, dan mulai proses forensik digital. Jangan hapus log sistem apapun.' },
+      { t:'Notifikasi ke Kominfo & BSSN (14 hari kerja)', b:'Laporkan insiden secara resmi, sertakan jenis data yang bocor, jumlah subjek terdampak, dan langkah mitigasi yang sudah diambil (UU PDP Pasal 46 ayat 1).' },
+      { t:'Notifikasi ke pengguna yang terdampak', b:'Kirim email atau notifikasi in-app yang jelas: apa yang terjadi, data apa yang terekspos, dan langkah apa yang perlu pengguna ambil untuk melindungi diri.' },
+      { t:'Keluarkan pernyataan publik yang terukur', b:'Rilis statement resmi yang jujur namun tenang. Jangan diam karena kekosongan informasi menciptakan spekulasi yang lebih merusak.' }
+    ],
+    dos:['Transparan kepada pengguna yang terdampak','Dokumentasikan setiap langkah respons','Libatkan lawyer dan konsultan PR sejak awal','Siapkan saluran komunikasi khusus untuk pengguna'],
+    donts:['Jangan diam berharap tidak ada yang tahu','Jangan menyalahkan pihak ketiga tanpa bukti','Jangan hapus log sistem dalam kondisi apapun','Jangan tunda notifikasi ke regulator']
+  },
+  {
+    title: '⚡ Sengketa Co-founder',
+    steps: [
+      { t:'Aktifkan mekanisme dispute resolution', b:'Jika Founder Agreement sudah ada, ikuti prosedur yang disepakati. Biasanya dimulai dari mediasi internal sebelum ke arbitrase (KUHPerdata Pasal 1338).' },
+      { t:'Cegah tindakan sepihak selama proses berlangsung', b:'Tidak ada pendiri yang boleh mengambil keputusan besar sendiri: rekrut posisi kunci, transfer aset, atau akses investor sampai konflik selesai (UU PT Pasal 97).' },
+      { t:'Libatkan mediator netral', b:'Advisor atau mentor yang dipercaya kedua belah pihak bisa menjadi mediator. Ini jauh lebih cepat dan murah dibanding jalur hukum formal.' },
+      { t:'Proteksi aset dan IP perusahaan', b:'Pastikan akses ke repositori kode, server, rekening bank, dan akun platform tidak bisa diblokir secara sepihak. Terapkan dual-control untuk semua aset kritis.' },
+      { t:'Siapkan skenario buyout sebagai solusi terakhir', b:'Kalau mediasi gagal, buyout equity adalah solusi yang paling bersih. Lebih cepat dari litigasi dan memungkinkan perusahaan tetap beroperasi.' }
+    ],
+    dos:['Dokumentasikan semua komunikasi secara tertulis','Fokus pada kepentingan perusahaan, bukan ego pribadi','Libatkan investor sebagai mediator jika memungkinkan','Pastikan karyawan tetap mendapat gaji dan informasi yang tenang'],
+    donts:['Jangan bawa konflik ke publik atau media sosial','Jangan blokir akses rekan pendiri ke sistem secara sepihak','Jangan ambil keputusan strategis di tengah konflik','Jangan abaikan karena konflik yang dibiarkan semakin sulit diselesaikan']
+  },
+  {
+    title: '👥 Gugatan Konsumen',
+    steps: [
+      { t:'Respons dalam 24–48 jam pertama', b:'Hubungi konsumen secara personal, dengarkan keluhannya secara lengkap, dan akui jika memang ada yang tidak berjalan sesuai harapan (UU Perlindungan Konsumen Pasal 4).' },
+      { t:'Tentukan tanggung jawab: platform atau mitra?', b:'Review detail pemesanan, deskripsi aktivitas, dan komunikasi sebelumnya. Apakah ini kelalaian mitra atau kegagalan di sisi sistem platform?' },
+      { t:'Tawarkan solusi konkret sebelum eskalasi', b:'Refund, penggantian aktivitas, atau kompensasi tambahan hampir selalu lebih murah dari biaya reputasi dan legal jika kasus eskalasi ke BPSK (UU Konsumen Pasal 23).' },
+      { t:'Jika masuk BPSK, siapkan dokumentasi lengkap', b:'Siapkan: bukti transaksi, komunikasi dengan konsumen, keterangan mitra, dan rekam jejak respons platform (UU Konsumen Pasal 52).' },
+      { t:'Perbaiki akar masalah setelah kasus selesai', b:'Setiap gugatan adalah sinyal ada yang perlu diperbaiki di sistem: kebijakan, deskripsi listing, atau proses seleksi mitra.' }
+    ],
+    dos:['Respons cepat dengan nada yang empatik','Dokumentasikan semua komunikasi terkait kasus','Tawarkan solusi aktif, bukan menunggu diminta','Gunakan setiap kasus sebagai bahan perbaikan sistem'],
+    donts:['Jangan abaikan keluhan yang muncul di media sosial','Jangan langsung defensif atau menyalahkan konsumen','Jangan hapus ulasan negatif tanpa respons yang layak','Jangan tunggu kasus masuk pengadilan baru bertindak']
+  },
+  {
+    title: '™️ Pelanggaran Merek',
+    steps: [
+      { t:'Dokumentasikan semua bukti pelanggaran', b:'Screenshot semua bukti dengan timestamp yang jelas: nama bisnis yang melanggar, platform di mana pelanggaran ditemukan, dan URL yang relevan (UU Merek Pasal 83).' },
+      { t:'Kirim surat somasi melalui kuasa hukum', b:'Kirim somasi resmi yang meminta pihak pelanggar menghentikan penggunaan dalam 14 hari. Ini langkah wajib sebelum menempuh jalur hukum lebih lanjut.' },
+      { t:'Laporkan ke DJKI jika somasi tidak direspons', b:'Ajukan pengaduan ke Direktorat Jenderal Kekayaan Intelektual jika somasi diabaikan. DJKI dapat merekomendasikan tindakan administratif (UU Merek Pasal 90).' },
+      { t:'Ajukan takedown ke platform digital terkait', b:'Jika pelanggaran terjadi di marketplace, media sosial, atau app store, ajukan IP takedown langsung ke platform dengan menyertakan bukti kepemilikan merek terdaftar.' },
+      { t:'Gugat ganti rugi jika ada kerugian material', b:'Penurunan traffic, kebingungan konsumen, atau kehilangan pendapatan bisa menjadi dasar gugatan di Pengadilan Niaga (UU Merek Pasal 100–101).' }
+    ],
+    dos:['Daftarkan merek sebelum kasus seperti ini terjadi','Pantau internet secara berkala untuk potensi pelanggaran','Respons cepat karena menunggu memberi kesan legitimasi ke pelanggar','Simpan semua bukti dengan tanggal dan metadata yang jelas'],
+    donts:['Jangan konfrontasi langsung di media sosial tanpa somasi resmi','Jangan tunda karena makin lama makin sulit dan mahal','Jangan daftarkan merek hanya di satu kelas layanan','Jangan anggap pelanggaran kecil tidak perlu ditangani']
+  },
+  {
+    title: '👷 Konflik Karyawan',
+    steps: [
+      { t:'Lakukan mediasi bipartit terlebih dahulu', b:'Undang karyawan ke dialog formal, dokumentasikan pertemuan ini. UU Ketenagakerjaan mewajibkan upaya bipartit sebelum membawa kasus ke mediasi eksternal (UU No. 2/2004 Pasal 3).' },
+      { t:'Libatkan mediator Dinas Ketenagakerjaan jika bipartit gagal', b:'Lapor ke Dinas Ketenagakerjaan setempat dalam 30 hari setelah bipartit gagal. Ini prosedur wajib sebelum kasus bisa dibawa ke Pengadilan Hubungan Industrial.' },
+      { t:'Siapkan dokumentasi kontrak dan riwayat kinerja', b:'Kontrak kerja, evaluasi kinerja, surat peringatan (SP1, SP2, SP3), dan rekam komunikasi terkait adalah bukti kunci jika kasus masuk pengadilan.' },
+      { t:'Hitung kompensasi yang benar sesuai regulasi', b:'Hitung pesangon, uang penghargaan masa kerja, dan uang penggantian hak sesuai PP 35/2021. Jangan mencoba membayar di bawah kewajiban (PP 35/2021 Pasal 40).' },
+      { t:'Perbaiki sistem HR setelah kasus selesai', b:'Setiap konflik karyawan adalah tanda ada yang perlu diperbaiki: proses rekrutmen, kontrak, sistem evaluasi kinerja, atau cara komunikasi internal.' }
+    ],
+    dos:['Dokumentasikan semua komunikasi secara tertulis','Berikan surat peringatan dengan dasar yang jelas','Ikuti prosedur PHK sesuai regulasi','Bayar hak karyawan tepat waktu meski dalam proses PHK'],
+    donts:['Jangan PHK tanpa surat peringatan atau alasan yang dapat dibuktikan','Jangan tunda proses mediasi','Jangan bawa konflik ke grup pesan atau forum internal','Jangan ubah gaji atau benefit karyawan secara sepihak']
+  }
+];
+
+const mindmapCategories = [
+  {
+    title:'🏛️ Legalitas & Pendirian', color:'#cd6184',
+    bg:'rgba(205,97,132,.08)',
+    nodes:['UU Perseroan Terbatas','KUHPerdata','OSS / Perizinan','Regulasi Sektoral']
+  },
+  {
+    title:'🔐 Data & Digital', color:'#ffbd59',
+    bg:'rgba(255,189,89,.1)',
+    nodes:['UU PDP (Perlindungan Data)','UU ITE']
+  },
+  {
+    title:'💡 Hak Kekayaan Intelektual', color:'#97a273',
+    bg:'rgba(151,162,115,.1)',
+    nodes:['UU Merek','UU Hak Cipta','UU Paten','UU Rahasia Dagang']
+  },
+  {
+    title:'👷 Ketenagakerjaan & SDM', color:'#254117',
+    bg:'rgba(37,65,23,.08)',
+    nodes:['UU Ketenagakerjaan','UU Cipta Kerja']
+  },
+  {
+    title:'🛡️ Perlindungan Konsumen', color:'#cd6184',
+    bg:'rgba(205,97,132,.06)',
+    nodes:['UU Perlindungan Konsumen']
+  },
+  {
+    title:'💰 Keuangan & Pajak', color:'#97a273',
+    bg:'rgba(151,162,115,.08)',
+    nodes:['Regulasi Perpajakan (PPh, PPN)']
+  }
+];
+
+// ─── RENDER FUNCTIONS ────────────────────────────────────────────────────
+
+function renderRegulations() {
+  const grid = document.getElementById('reg-grid');
+  grid.innerHTML = regulations.map((r,i) => `
+    <div class="reg-card" style="--c:${r.color}" onclick="openRegModal(${i})">
+      <div class="reg-card-icon">${r.icon}</div>
+      <div class="tag tag-rose" style="background:${r.color}18;color:${r.color};margin-bottom:.5rem;">${r.tag}</div>
+      <div class="reg-card-title">${r.title}</div>
+      <div class="reg-card-desc">${r.summary.substring(0,90)}...</div>
+    </div>
+  `).join('');
+}
+
+function openRegModal(i) {
+  const r = regulations[i];
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-badge">${r.icon} ${r.law}</div>
+    <div class="modal-title">${r.title}</div>
+    <div class="tag tag-rose" style="margin-bottom:1rem;">${r.tag}</div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">📌 Inti Regulasi</div>
+      <div class="modal-section-body">${r.summary}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">⏰ Kapan Digunakan</div>
+      <div class="modal-section-body">${r.when}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">✅ Poin Kunci</div>
+      <div class="pill-list">${r.keyPoints.map(p=>`<span class="pill pill-info">${p}</span>`).join('')}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">⚠️ Risiko Jika Diabaikan</div>
+      <div class="pill-list">${r.risks.map(p=>`<span class="pill pill-danger">🚩 ${p}</span>`).join('')}</div>
+    </div>
+
+    <div class="tip-box" style="margin-top:1rem;"><strong>💡 Notes:</strong> ${r.note}</div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function renderMindmap() {
+  const container = document.getElementById('mindmap-svg-container');
+
+  // Map regulation titles to indices for modal opening
+  const regMap = {};
+  regulations.forEach((r, i) => { regMap[r.title] = i; });
+
+  const categories = [
+    { emoji:'🏛️', label:'Legalitas &\nPendirian',     color:'#cd6184', nodes:['UU Perseroan Terbatas','KUHPerdata','OSS / Perizinan','Regulasi Sektoral'] },
+    { emoji:'🔐', label:'Data &\nDigital',              color:'#e6a020', nodes:['UU PDP','UU ITE'] },
+    { emoji:'💡', label:'Hak Kekayaan\nIntelektual',   color:'#6a9a3a', nodes:['UU Merek','UU Hak Cipta','UU Paten','UU Rahasia Dagang'] },
+    { emoji:'👷', label:'Ketena-\ngakerjaan',           color:'#254117', nodes:['UU Ketenagakerjaan','UU Cipta Kerja'] },
+    { emoji:'🛡️', label:'Perlindungan\nKonsumen',      color:'#c0184a', nodes:['UU Perlindungan Konsumen'] },
+    { emoji:'💰', label:'Keuangan\n& Pajak',            color:'#7a8a3a', nodes:['Regulasi Perpajakan (PPh, PPN)'] }
+  ];
+
+  const W = 960, H = 860;
+  const CX = W / 2, CY = H / 2;
+  const CENTER_R = 72;
+  const CAT_R = 38;        // radius of category bubble
+  const CAT_DIST = 210;    // distance center → category center
+  const NODE_W = 80, NODE_H = 34;
+  const NODE_DIST = 118;   // distance category center → node center (from edge)
+  const NUM_CATS = categories.length;
+
+  // Helper: point on edge of circle toward a target
+  function edgePt(cx, cy, r, tx, ty) {
+    const angle = Math.atan2(ty - cy, tx - cx);
+    return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+  }
+
+  // Find regulation index reliably
+  function findRegIdx(nodeName) {
+    // exact match first
+    let idx = regulations.findIndex(r => r.title === nodeName);
+    if (idx >= 0) return idx;
+    // partial match on significant words
+    const words = nodeName.toLowerCase().split(/\s+/).filter(w => w.length > 2 && !['dan','atau','the','uu'].includes(w));
+    idx = regulations.findIndex(r => words.some(w => r.title.toLowerCase().includes(w)));
+    return idx;
+  }
+
+  let defs = `<defs>
+    <filter id="mm-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.13)"/>
+    </filter>
+    <filter id="mm-shadow-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="rgba(0,0,0,0.10)"/>
+    </filter>
+    <radialGradient id="cgrad-mm" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#3d6830"/>
+      <stop offset="100%" stop-color="#1e3a13"/>
+    </radialGradient>`;
+  categories.forEach((cat, i) => {
+    defs += `<radialGradient id="cat-grad-${i}" cx="35%" cy="30%">
+      <stop offset="0%" stop-color="${cat.color}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${cat.color}" stop-opacity="0.82"/>
+    </radialGradient>`;
+  });
+  defs += `</defs>`;
+
+  // Background
+  let bg = `<rect width="${W}" height="${H}" fill="#fdf8f0" rx="20"/>`;
+  // Subtle dot grid
+  bg += `<pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="rgba(205,97,132,0.07)"/></pattern>
+  <rect width="${W}" height="${H}" fill="url(#dots)" rx="20"/>`;
+
+  let lines = '';
+  let nodes = '';
+  let cats = '';
+
+  // Center circle
+  let center = `
+  <circle cx="${CX}" cy="${CY}" r="${CENTER_R + 4}" fill="rgba(37,65,23,0.12)"/>
+  <circle cx="${CX}" cy="${CY}" r="${CENTER_R}" fill="url(#cgrad-mm)" filter="url(#mm-shadow)"/>
+  <text x="${CX}" y="${CY - 16}" text-anchor="middle" font-size="22" dominant-baseline="middle">⚖️</text>
+  <text x="${CX}" y="${CY + 7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="white" letter-spacing="0.5">Founder</text>
+  <text x="${CX}" y="${CY + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="white" letter-spacing="0.5">Survival Kit</text>`;
+
+  categories.forEach((cat, i) => {
+    const catAngle = (i / NUM_CATS) * 2 * Math.PI - Math.PI / 2;
+    const catX = CX + CAT_DIST * Math.cos(catAngle);
+    const catY = CY + CAT_DIST * Math.sin(catAngle);
+
+    // Line: from edge of center circle → edge of category circle
+    const p1 = edgePt(CX, CY, CENTER_R + 4, catX, catY);
+    const p2 = edgePt(catX, catY, CAT_R + 3, CX, CY);
+    lines += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" 
+      stroke="${cat.color}" stroke-width="2.5" stroke-opacity="0.45" stroke-linecap="round"/>`;
+
+    // Category bubble
+    const labelLines = cat.label.split('\n');
+    const textOffsetY = labelLines.length === 2 ? -5 : 0;
+    cats += `
+    <circle cx="${catX}" cy="${catY}" r="${CAT_R + 4}" fill="${cat.color}" fill-opacity="0.15"/>
+    <circle cx="${catX}" cy="${catY}" r="${CAT_R}" fill="url(#cat-grad-${i})" filter="url(#mm-shadow)"/>
+    <text x="${catX}" y="${catY - 18}" text-anchor="middle" font-size="18" dominant-baseline="middle">${cat.emoji}</text>
+    ${labelLines.map((ln, li) => `<text x="${catX}" y="${catY + textOffsetY + 9 + li * 13}" text-anchor="middle" font-size="8" font-weight="700" fill="white">${ln}</text>`).join('')}`;
+
+    // Nodes
+    const numNodes = cat.nodes.length;
+    const spreadAngle = numNodes === 1 ? 0 : numNodes === 2 ? 0.45 : numNodes === 3 ? 0.38 : 0.3;
+
+    cat.nodes.forEach((nodeName, j) => {
+      const offset = numNodes === 1 ? 0 : (j - (numNodes - 1) / 2) * spreadAngle;
+      const nodeAngle = catAngle + offset;
+      const nx = catX + (CAT_R + NODE_DIST) * Math.cos(nodeAngle);
+      const ny = catY + (CAT_R + NODE_DIST) * Math.sin(nodeAngle);
+
+      // Line: from edge of category → edge of node rect (approximate)
+      const p3 = edgePt(catX, catY, CAT_R + 2, nx, ny);
+      // approximate edge of rect
+      const ang2 = Math.atan2(catY - ny, catX - nx);
+      const rx4 = nx + (NODE_W / 2 + 2) * Math.cos(ang2);
+      const ry4 = ny + (NODE_H / 2 + 2) * Math.sin(ang2);
+      lines += `<line x1="${p3.x.toFixed(1)}" y1="${p3.y.toFixed(1)}" x2="${rx4.toFixed(1)}" y2="${ry4.toFixed(1)}" 
+        stroke="${cat.color}" stroke-width="1.8" stroke-opacity="0.4" stroke-linecap="round"/>`;
+
+      // Node label split
+      const words = nodeName.split(' ');
+      let ln1, ln2;
+      if (words.length <= 2) { ln1 = nodeName; ln2 = ''; }
+      else if (words.length === 3) { ln1 = words.slice(0, 2).join(' '); ln2 = words[2]; }
+      else { ln1 = words.slice(0, Math.ceil(words.length / 2)).join(' '); ln2 = words.slice(Math.ceil(words.length / 2)).join(' '); }
+
+      const regIdx = findRegIdx(nodeName);
+      const clickable = regIdx >= 0;
+      const clickAction = clickable ? `onclick="showPage('regulations');setTimeout(()=>openRegModal(${regIdx}),120)"` : '';
+      const cursor = clickable ? 'cursor:pointer' : '';
+
+      nodes += `
+      <g ${clickAction} style="${cursor}">
+        <rect x="${(nx - NODE_W/2).toFixed(1)}" y="${(ny - NODE_H/2).toFixed(1)}" width="${NODE_W}" height="${NODE_H}" rx="9" 
+          fill="white" stroke="${cat.color}" stroke-width="1.8" filter="url(#mm-shadow-sm)"/>
+        <rect x="${(nx - NODE_W/2).toFixed(1)}" y="${(ny - NODE_H/2).toFixed(1)}" width="5" height="${NODE_H}" rx="3" fill="${cat.color}" fill-opacity="0.6"/>
+        ${ln2
+          ? `<text x="${(nx + 2).toFixed(1)}" y="${(ny - 5).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="600" fill="${cat.color}" dominant-baseline="middle">${ln1}</text>
+             <text x="${(nx + 2).toFixed(1)}" y="${(ny + 8).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="600" fill="${cat.color}" dominant-baseline="middle">${ln2}</text>`
+          : `<text x="${(nx + 2).toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" fill="${cat.color}" dominant-baseline="middle">${ln1}</text>`
+        }
+      </g>`;
+    });
+  });
+
+  const svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" 
+    style="width:100%;height:auto;font-family:'Poppins',sans-serif;display:block;border-radius:16px;overflow:hidden;">
+    ${defs}${bg}${lines}${cats}${center}${nodes}
+  </svg>`;
+
+  container.innerHTML = `
+    <div style="background:white;border-radius:20px;padding:1.2rem 1.2rem 1rem;border:1px solid rgba(205,97,132,.1);box-shadow:0 2px 20px rgba(205,97,132,.08);">
+      ${svg}
+      <p style="text-align:center;font-size:.72rem;color:#7a6a6a;margin-top:.6rem;">✨ Klik tiap node regulasi untuk melihat detail lengkap</p>
+    </div>`;
+}
+
+function renderTasks() {
+  [1,2,3,4].forEach(w => {
+    document.getElementById(`tasks-${w}`).innerHTML = tasks[w].map((t,i) => `
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-text">${t}</div>
+      </div>
+    `).join('');
+  });
+
+  ['hiring','launch','investor','scaleup'].forEach(k => {
+    document.getElementById(`tasks-${k}`).innerHTML = tasks[k].map(t => `
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-check"></div>
+        <div class="task-text">${t}</div>
+      </div>
+    `).join('');
+  });
+}
+
+function toggleTask(el) {
+  el.classList.toggle('done');
+}
+
+function renderRedFlags() {
+  const container = document.getElementById('flags-container');
+  
+  // Mark which flags are most common (indices 0-based)
+  const mostCommon = [0, 2, 3, 6]; // Mitra agreement, ToS generik, Merek belum daftar, Data
+  const frequencyLabels = {
+    0: { label: '🔥 Paling Sering', color: '#c0184a', bg: 'rgba(192,24,74,.1)' },
+    2: { label: '⚠️ Sangat Umum', color: '#d4680a', bg: 'rgba(212,104,10,.1)' },
+    3: { label: '🔥 Paling Sering', color: '#c0184a', bg: 'rgba(192,24,74,.1)' },
+    6: { label: '⚠️ Sangat Umum', color: '#d4680a', bg: 'rgba(212,104,10,.1)' },
+    1: { label: '📍 Sering Diabaikan', color: '#7a6a6a', bg: 'rgba(122,106,106,.08)' },
+    5: { label: '📍 Sering Diabaikan', color: '#7a6a6a', bg: 'rgba(122,106,106,.08)' },
+  };
+
+  container.innerHTML = redFlags.map((f,i) => {
+    const freq = frequencyLabels[i];
+    const freqBadge = freq ? `<span style="display:inline-flex;align-items:center;padding:.2rem .7rem;border-radius:20px;font-size:.62rem;font-weight:700;background:${freq.bg};color:${freq.color};margin-left:.6rem;white-space:nowrap;">${freq.label}</span>` : '';
+    return `
+    <div class="flag-card">
+      <div class="flag-header" onclick="toggleFlag(this)">
+        <div class="flag-num">${i+1}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="flag-title" style="display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;">${f.title}${freqBadge}</div>
+          <div class="flag-sub">${f.sub}</div>
+        </div>
+        <div class="flag-chevron">▼</div>
+      </div>
+      <div class="flag-body">
+        <div class="risk-box"><strong>⚠️ Risiko Hukum:</strong><br>${f.risk}</div>
+        <div class="case-box"><strong>📚 Studi Kasus:</strong><br>${f.case}</div>
+        <div class="tip-box"><strong>✅ Relevansi untuk Marketplace Wisata:</strong><br>${f.tip}</div>
+      </div>
+    </div>
+  `}).join('');
+}
+
+function toggleFlag(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function renderContracts() {
+  const list = document.getElementById('contracts-list');
+  list.innerHTML = contracts.map((c,i) => {
+    let templateHtml = '';
+    if (c.template) {
+      templateHtml += `<a href="${c.template}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:20px;background:var(--rose);color:white;font-size:.75rem;font-weight:600;text-decoration:none;margin-right:.5rem;transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">📄 Contoh Template Kontrak ↗</a>`;
+    }
+    if (c.template2) {
+      templateHtml += `<a href="${c.template2.url}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:20px;background:var(--sage);color:white;font-size:.75rem;font-weight:600;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">${c.template2.label}</a>`;
+    }
+    const templateBlock = templateHtml ? `<div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem;">${templateHtml}</div>` : '';
+    return `
+    <div class="contract-card">
+      <div class="contract-header" onclick="toggleContract(this)">
+        <div class="contract-icon-wrap">${c.icon}</div>
+        <div>
+          <div class="contract-title">${c.title}</div>
+          <div class="contract-sub">${c.sub}</div>
+        </div>
+        <span style="margin-left:auto;color:var(--rose);font-size:.8rem;">▼</span>
+      </div>
+      <div class="contract-body">${c.body}${templateBlock}</div>
+    </div>
+  `}).join('');
+}
+
+function toggleContract(el) {
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function renderCrisis() {
+  const tabsEl = document.getElementById('crisis-tabs');
+  const panelsEl = document.getElementById('crisis-panels');
+
+  tabsEl.innerHTML = crisisList.map((c,i) => `
+    <button class="crisis-tab ${i===0?'active':''}" onclick="showCrisis(${i})">${c.title}</button>
+  `).join('');
+
+  panelsEl.innerHTML = crisisList.map((c,i) => `
+    <div class="crisis-panel ${i===0?'active':''}" id="crisis-${i}">
+      <div class="step-list">
+        ${c.steps.map((s,j) => `
+          <div class="step-item">
+            <div class="step-num">${j+1}</div>
+            <div class="step-content">
+              <div class="step-title">${s.t}</div>
+              <div class="step-body">${s.b}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="dos-donts">
+        <div class="dos">
+          <div class="dos-title">✅ Do's</div>
+          <ul>${c.dos.map(d=>`<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="donts">
+          <div class="donts-title">❌ Don'ts</div>
+          <ul>${c.donts.map(d=>`<li>${d}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── NAV FUNCTIONS ───────────────────────────────────────────────────────
+
+function showPage(id) {
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const page = document.getElementById(`page-${id}`);
+  if (page) page.classList.add('active');
+
+  // Highlight matching nav item
+  document.querySelectorAll('.nav-item').forEach(n => {
+    const onclick = n.getAttribute('onclick') || '';
+    if (onclick.includes(`showPage('${id}')`)) {
+      n.classList.add('active');
+      // If it's a sub-item, also open and highlight the parent
+      const parentChildren = n.closest('.nav-children');
+      if (parentChildren) {
+        parentChildren.classList.add('open');
+        const parentNav = parentChildren.previousElementSibling;
+        if (parentNav) parentNav.classList.add('active');
+        const arrow = parentChildren.id ? document.getElementById(parentChildren.id.replace('nav-','nav-') + '-arrow') : null;
+      }
+    }
+  });
+
+  // Scroll to top of main
+  document.getElementById('main').scrollTop = 0;
+  window.scrollTo({ top: document.getElementById('app').offsetTop, behavior: 'smooth' });
+}
+
+function toggleNav(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const arrow = document.getElementById(`${id}-arrow`);
+  if (arrow) arrow.style.transform = el.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+function showWeek(n) {
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.week-tab')[n-1].classList.add('active');
+  document.getElementById(`week-${n}`).classList.add('active');
+}
+
+function showCrisis(i) {
+  document.querySelectorAll('.crisis-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.crisis-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.crisis-tab')[i].classList.add('active');
+  document.getElementById(`crisis-${i}`).classList.add('active');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function showReflect(i) {
+  document.querySelectorAll('.reflect-panel').forEach(p => p.style.display = 'none');
+  document.getElementById(`reflect-panel-${i}`).style.display = 'block';
+  document.querySelectorAll('.reflect-tab-btn').forEach((b, idx) => {
+    if (idx === i) {
+      b.style.background = 'var(--rose)';
+      b.style.borderColor = 'var(--rose)';
+      b.style.color = 'white';
+    } else {
+      b.style.background = 'white';
+      b.style.borderColor = 'var(--blush)';
+      b.style.color = 'var(--text-light)';
+    }
+  });
+}
+
+// ─── SNAP-SCATTER HERO ANIMATION ─────────────────────────────────────────
+let heroScattered = false;
+
+function triggerScatter() {
+  if (heroScattered) return;
+  heroScattered = true;
+
+  const wrapper = document.getElementById('hero-zoom-wrapper');
+  if (wrapper) wrapper.classList.add('scattered');
+
+  // Snap all objects to scattered positions
+  document.querySelectorAll('#hero .obj').forEach(o => {
+    o.classList.add('scattered');
+  });
+
+  // Pop in decorative lines after objects land
+  setTimeout(() => {
+    document.querySelectorAll('#hero .deco-line').forEach(line => {
+      line.classList.add('pop-up');
+    });
+  }, 300);
+}
+
+function resetScatter() {
+  if (!heroScattered) return;
+  heroScattered = false;
+
+  const wrapper = document.getElementById('hero-zoom-wrapper');
+  if (wrapper) wrapper.classList.remove('scattered');
+
+  // Revert all objects to initial positions
+  document.querySelectorAll('#hero .obj').forEach(o => {
+    o.classList.remove('scattered');
+  });
+
+  // Hide decorative lines
+  document.querySelectorAll('#hero .deco-line').forEach(line => {
+    line.classList.remove('pop-up');
+  });
+}
+
+function handleScroll() {
+  if (window.scrollY > 10) {
+    triggerScatter();
+  } else {
+    resetScatter();
+  }
+}
+
+function initObjTargets() {
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+window.addEventListener('scroll', handleScroll);
+document.addEventListener('DOMContentLoaded', () => {
+  initObjTargets();
+  handleScroll();
+  renderRegulations();
+  renderMindmap();
+  renderTasks();
+  renderRedFlags();
+  renderContracts();
+  renderCrisis();
+  // Set default active nav item
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if ((n.getAttribute('onclick') || '').includes("showPage('pendahuluan')")) {
+      n.classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
